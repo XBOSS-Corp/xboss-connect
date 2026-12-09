@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { createHash } from 'node:crypto';
 import { documentText } from '../src/catalog.mjs';
 
 const runFile = promisify(execFile);
@@ -14,6 +15,8 @@ const ROOT_FILES = new Set([
   'plugin.json', 'mcp.json', 'gemini-extension.json', 'GEMINI.md',
 ]);
 const DIRECTORIES = new Set(['src', 'bin', 'catalog', 'docs', 'examples', 'skills', 'scripts', 'test', '.github', '.claude-plugin', 'platforms']);
+const CLAUDE_PAYROLL_ICON = 'platforms/claude-payroll-guide/.claude-plugin/icon.png';
+const CLAUDE_PAYROLL_ICON_SHA256 = '5c6a19096190e523acb6a03d053ba1361c368cb8d43ebad65f84b2358b9e6f2f';
 const CLAUDE_FILES = new Set([
   '.claude-plugin/marketplace.json',
   'platforms/claude/.claude-plugin/plugin.json', 'platforms/claude/.mcp.json',
@@ -21,6 +24,10 @@ const CLAUDE_FILES = new Set([
   'platforms/claude/assets/xboss-icon.svg',
   'platforms/claude/skills/xboss-start/SKILL.md',
   'platforms/claude/skills/xboss-workflows/SKILL.md',
+  CLAUDE_PAYROLL_ICON,
+  'platforms/claude-payroll-guide/.claude-plugin/plugin.json',
+  'platforms/claude-payroll-guide/README.md', 'platforms/claude-payroll-guide/LICENSE',
+  'platforms/claude-payroll-guide/skills/xboss-payroll-check/SKILL.md',
 ]);
 const CLAUDE_DIRECTORIES = new Set([...CLAUDE_FILES].flatMap(file => {
   const parts = file.split('/');
@@ -55,6 +62,12 @@ function allowedFile(file) {
 
 function issue(issues, code, file, line, message) {
   issues.push({ code, file, ...(line ? { line } : {}), message });
+}
+
+function checkClaudePayrollIcon(bytes, issues) {
+  if (createHash('sha256').update(bytes).digest('hex') !== CLAUDE_PAYROLL_ICON_SHA256) {
+    issue(issues, 'UNREVIEWED_CLAUDE_ICON', CLAUDE_PAYROLL_ICON, null, 'A changed Claude listing icon requires separate review.');
+  }
 }
 
 function lineAt(text, index) {
@@ -246,7 +259,7 @@ function verifyPackage(text, issues, warnings) {
 }
 
 async function scanHistory(root, issues) {
-  const git = async args => (await runFile('git', ['-C', root, '-c', 'core.quotepath=false', ...args], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024, timeout: 30000 })).stdout;
+  const git = async (args, encoding = 'utf8') => (await runFile('git', ['-C', root, '-c', 'core.quotepath=false', ...args], { encoding, maxBuffer: 16 * 1024 * 1024, timeout: 30000 })).stdout;
   try {
     const actualRoot = path.resolve((await git(['rev-parse', '--show-toplevel'])).trim());
     if (path.relative(root, actualRoot) !== '') {
@@ -265,6 +278,10 @@ async function scanHistory(root, issues) {
         if (!allowedFile(file)) issue(issues, 'HISTORY_FILE', file, null, 'History contains a file outside the public allowlist.');
         if (visited.has(blob)) continue;
         visited.add(blob);
+        if (file === CLAUDE_PAYROLL_ICON) {
+          checkClaudePayrollIcon(await git(['cat-file', 'blob', blob], 'buffer'), issues);
+          continue;
+        }
         const content = await git(['cat-file', 'blob', blob]);
         if (Buffer.byteLength(content) > MAX_FILE_BYTES) issue(issues, 'HISTORY_SIZE', file, null, 'A historical file exceeds the reviewable size limit.');
         else scanContent(file, content, issues, root);
@@ -308,6 +325,10 @@ export async function verifyPublicTree(directory = PROJECT_ROOT, options = {}) {
         if (stat.size > MAX_FILE_BYTES) { issue(issues, 'FILE_SIZE', relative, null, 'A file exceeds the reviewable size limit.'); return; }
         const bytes = await readFile(absolute);
         if (bytes.length === 0) { issue(issues, 'EMPTY_FILE', relative, null, 'Empty files must not enter the public release.'); return; }
+        if (relative === CLAUDE_PAYROLL_ICON) {
+          checkClaudePayrollIcon(bytes, issues);
+          return;
+        }
         if (bytes.includes(0)) { issue(issues, 'BINARY_FILE', relative, null, 'Unexpected binary content requires separate review.'); return; }
         const content = bytes.toString('utf8');
         if (!Buffer.from(content, 'utf8').equals(bytes)) { issue(issues, 'INVALID_UTF8', relative, null, 'Public text files must contain valid UTF-8.'); return; }

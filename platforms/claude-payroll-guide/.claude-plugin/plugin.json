@@ -9,6 +9,9 @@
   },
   "homepage": "https://xboss.biz/service-products/register-xlsx",
   "repository": "https://github.com/XBOSS-Corp/xboss-connect",
+  "supportUrl": "https://xboss.biz/service-inquiry",
+  "privacyPolicyUrl": "https://xboss.biz/legal/privacy-policy",
+  "termsOfServiceUrl": "https://xboss.biz/legal/terms",
   "license": "MIT",
   "keywords": ["급여대장", "급여명세서", "급여마감", "급여대사"]
 }

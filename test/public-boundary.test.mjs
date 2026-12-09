@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, writeFile, rm, symlink } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, writeFile, rm, symlink } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -90,6 +90,19 @@ test('Claude bundle allows only its reviewed files and keeps credential scanning
   assert.ok(result.issues.some(item => item.code === 'SECRET_ASSIGNMENT' && item.file.endsWith('/.mcp.json')));
   assert.ok(result.issues.some(item => item.code === 'UNAPPROVED_FILE' && item.file.endsWith('/private.json')));
   assert.ok(result.issues.some(item => item.code === 'UNAPPROVED_DIRECTORY' && item.file === 'platforms/unreviewed'));
+});
+
+test('Claude payroll guide allows only its reviewed icon bytes at the expected path', async t => {
+  const iconPath = 'platforms/claude-payroll-guide/.claude-plugin/icon.png';
+  const icon = await readFile(new URL('../' + iconPath, import.meta.url));
+  const { root } = await fixture(t, { [iconPath]: icon });
+  assert.equal((await verifyPublicTree(root)).ok, true);
+
+  await writeFile(path.join(root, iconPath), Buffer.concat([icon, Buffer.from('extra')]));
+  await writeFile(path.join(root, 'platforms/claude-payroll-guide/.mcp.json'), '{}');
+  const result = await verifyPublicTree(root);
+  assert.ok(result.issues.some(item => item.file === iconPath && item.code === 'UNREVIEWED_CLAUDE_ICON'));
+  assert.ok(result.issues.some(item => item.file === 'platforms/claude-payroll-guide/.mcp.json' && item.code === 'UNAPPROVED_FILE'));
 });
 
 test('secret findings identify only the location and type, never the credential value', async t => {
