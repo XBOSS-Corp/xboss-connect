@@ -1,0 +1,14 @@
+{
+  "name": "xboss-payroll-guide",
+  "displayName": "급여대장 마감 대사와 급여명세서 준비",
+  "version": "0.1.0",
+  "description": "급여대장과 별도 마감표를 비교해 직원 누락과 중복, 공제와 실지급액 차이를 한국어로 찾습니다. 가상 직원 두 명으로 바로 체험할 수 있습니다.",
+  "author": {
+    "name": "XBOSS",
+    "email": "support@xboss.biz"
+  },
+  "homepage": "https://xboss.biz/service-products/register-xlsx",
+  "repository": "https://github.com/XBOSS-Corp/xboss-connect",
+  "license": "MIT",
+  "keywords": ["급여대장", "급여명세서", "급여마감", "급여대사"]
+}
