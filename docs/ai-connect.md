@@ -14,7 +14,24 @@
 | ChatGPT | [XBOSS 콘솔 MCP 연동](https://console.xdata.kr/mcp)에서 ChatGPT 연결 경로를 확인하세요. 개발자 모드와 맞춤 앱을 사용할 수 있는 계정에서는 원격 MCP를 추가한 뒤 XBOSS 로그인으로 연결합니다. |
 | Claude | 맞춤 커넥터를 지원하는 Claude 계정에서 [XBOSS 콘솔 MCP 연동](https://console.xdata.kr/mcp)을 참고해 주소를 추가하고 XBOSS에 로그인하세요. Claude Code 사용자는 [한국어 번들 설치](../platforms/claude/README.md)도 사용할 수 있습니다. |
 | Cursor | [공식 Cursor 연결 예시](https://developer.xdata.kr/common-guide/mcp-native-clients)대로 원격 MCP에 Basic 인증 헤더를 추가하세요. 로컬 연결 프로그램을 사용하려면 아래 설정을 따르세요. |
-| Gemini CLI | Node.js 22 이상에서 `gemini extensions install https://github.com/XBOSS-Corp/xboss-connect`로 설치합니다. 설정의 민감 입력란에 XBOSS Client ID와 Client Secret을 넣고 `/mcp`에서 연결을 확인하세요. |
+| Gemini CLI | [Gemini CLI 공식 확장 갤러리](https://geminicli.com/extensions/)에서 `XBOSS`를 검색하세요. [설치와 첫 확인](#gemini-cli에서-xboss-시작하기)에서 계정 연결 전 체험 방법도 볼 수 있습니다. |
+
+### Gemini CLI에서 XBOSS 시작하기
+
+1. [공식 확장 갤러리](https://geminicli.com/extensions/)의 검색창에서 `XBOSS`를 찾고 `xboss-connect` 카드의 저장소가 `XBOSS-Corp/xboss-connect`인지 확인하세요.
+2. Gemini CLI와 Git, Node.js 22 이상이 설치된 터미널에서 다음 명령을 실행하세요. 설치 화면이 표시하는 내용을 확인한 뒤 진행하세요.
+
+   ```sh
+   gemini extensions install https://github.com/XBOSS-Corp/xboss-connect
+   gemini extensions list
+   ```
+
+3. 실제 XBOSS 업무에는 [콘솔 키 관리](https://console.xdata.kr/keys)에서 발급한 Client ID와 Client Secret이 필요합니다. 설치 시 표시되는 민감 설정 입력란에 입력하세요. 설치 시 건너뛰었다면 터미널에서 `gemini extensions config xboss-connect`를 사용하세요. Gemini CLI를 다시 시작하고 대화에서 `/mcp`를 입력해 `xboss`가 보이는지 확인하세요.
+4. 먼저 결과 파일을 체험하고 싶다면 설치 전에 [API 키 없이 n8n 가상 급여 마감 실습](https://n8n.io/workflows/22207-xboss/)을 실행하세요. XBOSS를 연결한 뒤에는 [가상 급여대장 XLSX 예제](#2-가상-자료로-첫-결과-받기)를 사용하세요.
+
+이 설치 방법은 터미널용 Gemini CLI에 적용됩니다.
+
+### Cursor 로컬 연결 설정
 
 Cursor 수동 설정 예시입니다. 이 저장소를 내려받은 뒤 `C:/your-path/xboss-connect`를 실제 폴더 경로로 바꾸고, 기존 설정을 덮어쓰지 말고 `mcpServers`에 XBOSS 항목을 병합하세요. Node.js 22 이상이 필요합니다.
 
