@@ -1,22 +1,18 @@
 <!-- Generated from catalog/public-products.json. -->
-# XBOSS Connect | 홈택스, 4대보험, 정부24, 은행, 위택스 등 15개 이상 기관과 플랫폼 업무 자동화
+# 엑스보스(XBOSS) Connect | 홈택스, 4대보험, 정부24, 은행, 위택스 업무 자동화
 
-![XBOSS Connect — 찾던 업무 데이터, 지금 쓰는 AI와 코드에서.](docs/assets/banner.svg)
+![엑스보스 XBOSS Connect](docs/assets/banner.svg)
 
-**흩어진 기관 업무를, 지금 쓰는 AI에서 결과까지.**
+홈택스 전자세금계산서와 은행 입금이 맞지 않을 때 어떤 내역을 대조해야 할까요? 건강보험 EDI와 국민연금 EDI에서 사업장 고지내역을 확인하려면 어떤 연결이 필요할까요? 필요한 결과에 따라 시작하세요.
 
-홈택스, 4대보험, 정부24, 은행, 위택스 등 15개 이상 기관과 플랫폼의 업무를 연결합니다.
+| 원하는 결과 | 시작하기 |
+| --- | --- |
+| 급여대장 검산, 매출과 입금 대조, 증명서 준비 | [ChatGPT와 Codex 한국어 가이드](https://chatgpt.com/plugins/plugins_6b05567614a08191b72405acd41975f6)에서 가상 자료로 질문하세요. 기관에 직접 접속하지 않습니다. |
+| 마감표와 비교한 엑셀, 직원별 급여명세서 검토본 | [n8n 가상 급여 마감 예제](https://n8n.io/workflows/22207-xboss/)를 실행하세요. 내장 예제에는 XBOSS API 키가 필요 없습니다. |
+| 세금계산서, 4대보험료, 은행 거래내역, 거래처와 입찰 자격, 고용지원금, 광고 성과 | [업무별 상품 찾기](docs/업무별-상품.md)에서 원하는 결과와 준비 사항을 확인하세요. |
+| 사내 서비스와 AI 에이전트에 업무 연결 | [한국어 질문으로 MCP 도구 찾기](docs/agent-discovery.md)에서 후보를 고르고 연결한 계정의 권한과 입력 조건을 확인하세요. |
 
-전자세금계산서와 현금영수증, 4대보험과 급여명세서, 은행과 기업카드 조회, 고용지원금, 거래처 확인, 광고 성과까지.
-XBOSS의 **업무 상품 295개**를 한곳에서 탐색할 수 있습니다.
-
-**먼저 결과를 보고 싶다면** [n8n 가상 급여 마감 예제 실행](https://n8n.io/workflows/22207-xboss/). API 키 없이 대사표와 직원별 급여명세서 검토본 ZIP을 만들어 볼 수 있습니다.
-
-**내 AI에서 사용하려면** [사용하는 앱의 연결 방법 보기](docs/ai-connect.md). Codex, ChatGPT, Claude, Cursor, Gemini CLI의 설정과 첫 호출을 확인할 수 있습니다.
-
-[상품 찾기](#전체-상품) ,  [코드로 시작](docs/quickstart.md) ,  [English](README.en.md)
-
-[내 업무에 맞는 활용법과 시작 경로](docs/use-cases.md)에서 사업 운영, 직원 입퇴사, 자금 확인, 마케팅 분석과 서비스 개발에 맞는 업무를 고르세요.
+[사용하는 앱의 연결 방법](docs/ai-connect.md) / [API 개발 시작](docs/quickstart.md) / [현재 공식 상품 목록](https://xboss.biz/service-products?utm_source=github&utm_medium=repository&utm_campaign=xboss_connect&utm_content=readme_catalog) / [English](README.en.md)
 
 ## 이런 업무부터 찾아보세요
 
@@ -33,7 +29,7 @@ XBOSS의 **업무 상품 295개**를 한곳에서 탐색할 수 있습니다.
 | [마케팅 통합 보고](docs/products/google-marketing-report.md) | 측정 진단, 웹사이트 성과, 검색 실적을 보고서로 |
 | [광고비 한도 보기](docs/products/marketing-budget-limit-get.md) | 조직에 설정한 하루 광고 예산과 입찰가 한도 확인 |
 
-4대보험 취득, 상실 초안, 지원 은행 거래내역 등 다른 업무도 [전체 상품](PRODUCTS.md)에서 찾을 수 있습니다.
+4대보험 취득, 상실 초안, 지원 은행 거래내역 등 다른 업무도 [업무별 상품](docs/업무별-상품.md)에서 찾을 수 있습니다.
 상품별 입력과 기관 연결 요건을 확인하세요. 신고 초안은 최종 제출과 구분하고, 실제 발행, 제출은 내용을 확인한 뒤 진행하세요.
 
 ## 가장 편한 방법으로 시작하세요
@@ -61,12 +57,14 @@ node bin/xboss.mjs schema register-xlsx --anonymous --template
 | --- | --- |
 | AI에게 업무 요청 | 공식 MCP 연결 안내, 현재 도구 목록과 입력 스키마 조회 |
 | 프로그램에서 업무 실행 | REST 작업 제출, 상태 조회, 결과 조회 |
-| 상품 찾기 | 전체 상품 문서, 로컬 검색 CLI, [공개 JSON 목록](catalog/public-products.json) |
+| 상품 찾기 | [업무별 안내](docs/업무별-상품.md), 로컬 검색 CLI, [패키지 수록 목록](catalog/public-products.json) |
 
 기관 연결과 업무 처리는 XBOSS 서비스에서 수행합니다.
 이 저장소는 공개 API 호출 코드와 사용 안내를 제공합니다.
 
 ## 전체 상품
+
+아래는 이 패키지에 포함된 과거 목록입니다. 현재 대표 상품은 [업무별 상품 찾기](docs/업무별-상품.md)에서 확인하세요. 여러 단계가 한 상품으로 통합되거나 지원 범위가 바뀔 수 있습니다.
 
 2026-11-20 공식 공개 목록 확인: **업무 상품 295개 ,  화면 단계 31개**.
 상품명은 모두 아래에 텍스트로 수록했습니다. 브라우저 찾기와 저장소 검색으로도 찾을 수 있습니다.
