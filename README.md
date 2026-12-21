@@ -9,7 +9,7 @@
 | --- | --- |
 | 급여대장 검산, 매출과 입금 대조, 증명서 준비 | [ChatGPT와 Codex 한국어 가이드](https://chatgpt.com/plugins/plugins_6b05567614a08191b72405acd41975f6)에서 가상 자료로 질문하세요. 기관에 직접 접속하지 않습니다. |
 | 마감표와 비교한 엑셀, 직원별 급여명세서 검토본 | [n8n 가상 급여 마감 예제](https://n8n.io/workflows/22207-xboss/)를 실행하세요. 내장 예제에는 XBOSS API 키가 필요 없습니다. |
-| 세금계산서, 4대보험료, 은행 거래내역, 거래처와 입찰 자격, 고용지원금, 광고 성과 | [업무별 상품 찾기](docs/업무별-상품.md)에서 원하는 결과와 준비 사항을 확인하세요. |
+| 세금계산서, 4대보험료, 은행 거래내역과 기업카드 승인내역, 거래처와 입찰 자격, 고용지원금, 광고 성과 | [업무별 상품 찾기](docs/업무별-상품.md)에서 원하는 결과와 준비 사항을 확인하세요. |
 | 사내 서비스와 AI 에이전트에 업무 연결 | [한국어 질문으로 MCP 도구 찾기](docs/agent-discovery.md)에서 후보를 고르고 연결한 계정의 권한과 입력 조건을 확인하세요. |
 
 [사용하는 앱의 연결 방법](docs/ai-connect.md) / [API 개발 시작](docs/quickstart.md) / [현재 공식 상품 목록](https://xboss.biz/service-products?utm_source=github&utm_medium=repository&utm_campaign=xboss_connect&utm_content=readme_catalog) / [English](README.en.md)
@@ -64,7 +64,7 @@ node bin/xboss.mjs schema register-xlsx --anonymous --template
 
 ## 전체 상품
 
-아래는 이 패키지에 포함된 과거 목록입니다. 현재 대표 상품은 [업무별 상품 찾기](docs/업무별-상품.md)에서 확인하세요. 여러 단계가 한 상품으로 통합되거나 지원 범위가 바뀔 수 있습니다.
+아래는 이 패키지에 포함된 과거 목록입니다. 현재 대표 상품은 [업무별 상품 찾기](docs/업무별-상품.md)에서 확인하세요. 자동화에 연결한다면 [공개 상품과 대표 도구 대조표](docs/product-tools.ko.json)를 참고한 뒤 현재 연결의 도구 목록으로 검증하세요. 여러 단계가 한 상품으로 통합되거나 지원 범위가 바뀔 수 있습니다.
 
 2026-11-20 공식 공개 목록 확인: **업무 상품 295개 ,  화면 단계 31개**.
 상품명은 모두 아래에 텍스트로 수록했습니다. 브라우저 찾기와 저장소 검색으로도 찾을 수 있습니다.
