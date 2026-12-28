@@ -1,5 +1,5 @@
 <!-- Generated from catalog/public-products.json. -->
-# 사업장 건물 조회
+# 사업장 건축물대장 조회
 
 사업장 주소나 사업자등록번호로 그 지번의 건축물대장 표제부를 확인합니다.
 

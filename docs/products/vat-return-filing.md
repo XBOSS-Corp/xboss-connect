@@ -1,5 +1,5 @@
 <!-- Generated from catalog/public-products.json. -->
-# 부가세 신고서 작성, 신고
+# 부가세 신고서 작성과 신고
 
 준비하고 검토한 자료로 부가세 신고서를 작성해 값을 검증하고 제출합니다.
 

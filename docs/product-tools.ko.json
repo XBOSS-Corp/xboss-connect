@@ -1,0 +1,1386 @@
+{
+  "as_of": "2026-12-28",
+  "sources": [
+    "https://xboss.biz/llms.txt",
+    "https://api.xdata.kr/v1/public/catalog/products",
+    "https://api.xdata.kr/mcp"
+  ],
+  "usage": "상품과 대표 도구를 찾을 때만 사용합니다. null은 공개 목록에 단일 대표 도구가 지정되지 않은 상품입니다. 실행 전에 현재 연결의 tools/list에서 입력, 권한, 비용과 사용자 확인 단계를 다시 확인하세요.",
+  "products": [
+    {
+      "name": "4대보험 가입내역 확인서 발급",
+      "url": "https://xboss.biz/service-products/edi-fourinsure-b1-certificate-apply-submit",
+      "primary_tool": "fourinsure__b1__certificate__apply__submit",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "4대보험 민원 처리현황 조회",
+      "url": "https://xboss.biz/service-products/edi-fourinsure-b1-civil-receipt-history-list",
+      "primary_tool": "fourinsure__b1__civil_receipt__history__list",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "4대보험 증명서 발급사실 확인",
+      "url": "https://xboss.biz/service-products/edi-fourinsure-b1-certificate-issue-fact-confirm",
+      "primary_tool": "fourinsure__b1__certificate__issue_fact__confirm",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "고용24 고용지원금 사전진단 조회",
+      "url": "https://xboss.biz/service-products/work24-subsidy-diagnosis-search",
+      "primary_tool": "work24__subsidy__diagnosis__search",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "고용24 고용지원금 신청",
+      "url": "https://xboss.biz/service-products/work24-subsidy-application-submit",
+      "primary_tool": "work24__subsidy__application__submit",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "고용24 고용지원금 신청 이력 조회",
+      "url": "https://xboss.biz/service-products/work24-subsidy-application-history",
+      "primary_tool": "work24__subsidy__application__history",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "고용24 고용지원금 지급내역 조회",
+      "url": "https://xboss.biz/service-products/work24-subsidy-payment-history-list",
+      "primary_tool": "work24__subsidy__payment_history__list",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "고용24 고용지원금 직원별 지급내역 조회",
+      "url": "https://xboss.biz/service-products/work24-subsidy-payment-history-employee-list",
+      "primary_tool": "work24__subsidy__payment_history__employee_list",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "고용보험 산재보험 가입 사업장 조회",
+      "url": "https://xboss.biz/service-products/opendata-comwel-workplace",
+      "primary_tool": "opendata__comwel__workplace",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "국민연금 가입 사업장 조회",
+      "url": "https://xboss.biz/service-products/opendata-nps-workplace",
+      "primary_tool": "opendata__nps__workplace",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "국세청 사업자등록 진위 확인",
+      "url": "https://xboss.biz/service-products/opendata-nts-validate",
+      "primary_tool": "opendata__nts__validate",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "국토교통부 건설업 행정처분 조회",
+      "url": "https://xboss.biz/service-products/opendata-kiscon-sanction",
+      "primary_tool": "opendata__kiscon__sanction",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "기업 재무제표 요약 조회",
+      "url": "https://xboss.biz/service-products/opendata-fsc-financials",
+      "primary_tool": "opendata__fsc__financials",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "기업정보 조회",
+      "url": "https://xboss.biz/service-products/opendata-fsc-corp-outline",
+      "primary_tool": "opendata__fsc__corp_outline",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "사업자등록번호 조회(휴폐업 상태)",
+      "url": "https://xboss.biz/service-products/opendata-nts-status",
+      "primary_tool": "opendata__nts__status",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "사업장 건물 실거래가 조회",
+      "url": "https://xboss.biz/service-products/opendata-nrg-trades",
+      "primary_tool": "opendata__nrg__trades",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "사업장 건축물대장 조회",
+      "url": "https://xboss.biz/service-products/opendata-bld-register",
+      "primary_tool": "opendata__bld__register",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "사업장폐기물 행정처분 조회",
+      "url": "https://xboss.biz/service-products/opendata-env-waste-sanction",
+      "primary_tool": "opendata__env__waste_sanction",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "상업용 건물 기준시가 조회",
+      "url": "https://xboss.biz/service-products/opendata-nts-commercial-building-standard-value",
+      "primary_tool": "opendata__nts__commercial_building_standard_value",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "상호로 사업자번호 조회",
+      "url": "https://xboss.biz/service-products/opendata-comwel-name-search",
+      "primary_tool": "opendata__comwel__name_search",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "조달청 부정당업자 제재 조회",
+      "url": "https://xboss.biz/service-products/opendata-g2b-sanction",
+      "primary_tool": "opendata__g2b__sanction",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "통신판매 사업자 조회",
+      "url": "https://xboss.biz/service-products/opendata-ftc-mail-order",
+      "primary_tool": "opendata__ftc__mail_order",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "공공입찰 공고 찾기와 참가자격 점검",
+      "url": "https://xboss.biz/service-products/public-bid-pack-opportunity-v1-generate",
+      "primary_tool": "public_bid_pack__opportunity_v1__generate",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "입찰 진행 추적",
+      "url": "https://xboss.biz/service-products/public-bid-pack-progress-v1-generate",
+      "primary_tool": "public_bid_pack__progress_v1__generate",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "교통민원24 기납과태료 조회",
+      "url": "https://xboss.biz/service-products/efine-paid-penalty-query",
+      "primary_tool": "efine__paid_penalty__query",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "교통민원24 기납범칙금 조회",
+      "url": "https://xboss.biz/service-products/efine-paid-violation-query",
+      "primary_tool": "efine__paid_violation__query",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "교통민원24 미납 과태료 조회",
+      "url": "https://xboss.biz/service-products/efine-unpaid-penalty-query",
+      "primary_tool": "efine__unpaid_penalty__query",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "교통민원24 미납범칙금 조회",
+      "url": "https://xboss.biz/service-products/efine-unpaid-violation-query",
+      "primary_tool": "efine__unpaid_violation__query",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "교통민원24 최근단속내역 조회",
+      "url": "https://xboss.biz/service-products/efine-recent-enforcement-query",
+      "primary_tool": "efine__recent_enforcement__query",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "건강보험 납부확인서와 4대보험 완납증명서 발급",
+      "url": "https://xboss.biz/service-products/edi-nhis-edi-certificates-payment-completion-issue",
+      "primary_tool": "nhis_edi__certificates__payment_completion__issue",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "건강보험 사업장 기본정보 조회",
+      "url": "https://xboss.biz/service-products/edi-nhis-edi-business-basic-info",
+      "primary_tool": "nhis_edi__business__basic_info",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "건강보험 서류 진위 확인",
+      "url": "https://xboss.biz/service-products/edi-nhis-edi-public-document-authenticity-verify",
+      "primary_tool": "nhis_edi__public__document_authenticity__verify",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "건강보험료 납부와 미납 내역 조회",
+      "url": "https://xboss.biz/service-products/edi-nhis-edi-hr-payroll-payment-status-list",
+      "primary_tool": "nhis_edi__hr_payroll__payment_status__list",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "건강보험료 연말정산 산출내역서 조회",
+      "url": "https://xboss.biz/service-products/edi-nhis-edi-hr-payroll-year-end-settlement-detail",
+      "primary_tool": "nhis_edi__hr_payroll__year_end_settlement__detail",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "문서함 보낸문서 목록 조회",
+      "url": "https://xboss.biz/service-products/edi-nhis-edi-document-box-sent-documents-list",
+      "primary_tool": "nhis_edi__document_box__sent_documents__list",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "보수월액 변경신청서 상세 조회",
+      "url": "https://xboss.biz/service-products/edi-nhis-edi-document-box-sent-documents-detail",
+      "primary_tool": "nhis_edi__document_box__sent_documents__detail",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "보수월액 수신문서 조회",
+      "url": "https://xboss.biz/service-products/edi-nhis-edi-hr-payroll-received-documents-options",
+      "primary_tool": "nhis_edi__hr_payroll__received_documents__options",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "보수총액 통보서 상세 조회",
+      "url": "https://xboss.biz/service-products/edi-nhis-edi-hr-payroll-salary-total-notice-detail",
+      "primary_tool": "nhis_edi__hr_payroll__salary_total_notice__detail",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "보험료 고지내역서 조회",
+      "url": "https://xboss.biz/service-products/edi-nhis-edi-hr-payroll-premium-notices-search",
+      "primary_tool": "nhis_edi__hr_payroll__premium_notices__search",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "사업장 건강검진 대상자 명단 조회",
+      "url": "https://xboss.biz/service-products/edi-nhis-edi-health-checkups-targets-people",
+      "primary_tool": "nhis_edi__health_checkups__targets__people",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "사업장 건강검진 대상자 조회",
+      "url": "https://xboss.biz/service-products/edi-nhis-edi-health-checkups-targets-detail",
+      "primary_tool": "nhis_edi__health_checkups__targets__detail",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "사업장 건강보험료 고지내역 조회",
+      "url": "https://xboss.biz/service-products/edi-nhis-edi-hr-payroll-health-premiums-summary",
+      "primary_tool": "nhis_edi__hr_payroll__health_premiums__summary",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "사업장 보험료 전자고지서 상세 조회",
+      "url": "https://xboss.biz/service-products/edi-nhis-edi-hr-payroll-edi-electronic-notices-detail",
+      "primary_tool": "nhis_edi__hr_payroll__edi_electronic_notices__detail",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "인사급여 처리결과 목록 조회",
+      "url": "https://xboss.biz/service-products/edi-nhis-edi-hr-payroll-processing-results-list",
+      "primary_tool": "nhis_edi__hr_payroll__processing_results__list",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "국민연금 가입자 명부 조회",
+      "url": "https://xboss.biz/service-products/edi-nps-edi-b1-lookups-workplace-subscribers-status",
+      "primary_tool": "nps_edi__b1__lookups__workplace_subscribers__status",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "국민연금 가입증명서 발급",
+      "url": "https://xboss.biz/service-products/edi-nps-edi-b1-certificates-membership-issue",
+      "primary_tool": "nps_edi__b1__certificates__membership__issue",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "국민연금 보험료 고지내역 조회",
+      "url": "https://xboss.biz/service-products/edi-nps-edi-b1-pension-notices-search",
+      "primary_tool": "nps_edi__b1__pension_notices__search",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "국민연금 보험료 과오납금 조회",
+      "url": "https://xboss.biz/service-products/edi-nps-edi-b1-lookups-workplace-premium-notices-search",
+      "primary_tool": "nps_edi__b1__lookups__workplace_premium_notices__search",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "국민연금 보험료 지원 내역 조회",
+      "url": "https://xboss.biz/service-products/edi-nps-edi-b1-lookups-workplace-premium-support-details",
+      "primary_tool": "nps_edi__b1__lookups__workplace_premium_support__details",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "국민연금 사업장 기본정보 조회",
+      "url": "https://xboss.biz/service-products/edi-nps-edi-b1-workplace-main-basic-info",
+      "primary_tool": "nps_edi__b1__workplace__main_basic_info",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "국민연금 신고 처리결과 목록 조회",
+      "url": "https://xboss.biz/service-products/edi-nps-edi-b1-declarations-processing-results-search",
+      "primary_tool": "nps_edi__b1__declarations__processing_results__search",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "국민연금 증명서 신청 처리결과 조회",
+      "url": "https://xboss.biz/service-products/edi-nps-edi-b1-certificates-application-results-search",
+      "primary_tool": "nps_edi__b1__certificates__application_results__search",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "국민연금 지원금 환수 결정 조회",
+      "url": "https://xboss.biz/service-products/edi-nps-edi-b1-lookups-pension-support-recovery-decisions-search",
+      "primary_tool": "nps_edi__b1__lookups__pension_support_recovery_decisions__search",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "국민연금 통지문서 조회",
+      "url": "https://xboss.biz/service-products/edi-nps-edi-b1-pension-notification-documents-search",
+      "primary_tool": "nps_edi__b1__pension_notification_documents__search",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "4대보험 상실신고",
+      "url": "https://xboss.biz/service-products/comwel-qualification-loss-execute",
+      "primary_tool": "comwel__qualification__loss__execute",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "4대보험 취득신고",
+      "url": "https://xboss.biz/service-products/comwel-qualification-acquisition-execute",
+      "primary_tool": "comwel__qualification__acquisition__execute",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "고용보험 산재보험 사업장 가입정보 조회",
+      "url": "https://xboss.biz/service-products/comwel-info-workplace-insurance-enrollment-search",
+      "primary_tool": "comwel__info__workplace_insurance_enrollment__search",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "고용보험 산재보험 요율 조회",
+      "url": "https://xboss.biz/service-products/comwel-info-workplace-rate-search",
+      "primary_tool": "comwel__info__workplace_rate__search",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "고용보험 산재보험 취득 상실신고 이력 조회",
+      "url": "https://xboss.biz/service-products/comwel-info-qualification-report-history-search",
+      "primary_tool": "comwel__info__qualification_report_history__search",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "고용보험 산재보험 취득자명부 조회",
+      "url": "https://xboss.biz/service-products/comwel-info-acquired-worker-ledger-search",
+      "primary_tool": "comwel__info__acquired_worker_ledger__search",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "고용보험 산재보험료 부과고지 조회",
+      "url": "https://xboss.biz/service-products/comwel-info-premium-billing-notice-search",
+      "primary_tool": "comwel__info__premium_billing_notice__search",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "근로자 고용보험 산재보험 이력 조회",
+      "url": "https://xboss.biz/service-products/comwel-info-employment-status-search",
+      "primary_tool": "comwel__info__employment_status__search",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "근로자 고용보험 산재보험료 조회",
+      "url": "https://xboss.biz/service-products/comwel-info-individual-billed-premium-detail",
+      "primary_tool": "comwel__info__individual_billed_premium__detail",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "두루누리 지원금 및 환수 내역 조회",
+      "url": "https://xboss.biz/service-products/comwel-info-durunuri-support-search",
+      "primary_tool": "comwel__info__durunuri_support__search",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "보수총액 신고내역 조회",
+      "url": "https://xboss.biz/service-products/comwel-info-gross-wage-report-search",
+      "primary_tool": "comwel__info__gross_wage_report__search",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "사업장 4대보험료 합계 조회",
+      "url": "https://xboss.biz/service-products/payroll-pack-insurance-deduction-material-v1-generate",
+      "primary_tool": "payroll_pack__insurance_deduction_material_v1__generate",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "급여대장 급여명세서 통합팩",
+      "url": "https://xboss.biz/service-products/register-xlsx",
+      "primary_tool": "payroll_artifact__register_xlsx",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "기업 종합 프로필",
+      "url": "https://xboss.biz/service-products/company-info-pack-profile-v1-generate",
+      "primary_tool": "company_info_pack__profile_v1__generate",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "기업정보 리스크 브리프",
+      "url": "https://xboss.biz/service-products/company-info-pack-brief-v1-generate",
+      "primary_tool": "company_info_pack__brief_v1__generate",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "네이버 검색광고 노출 문제 점검",
+      "url": "https://xboss.biz/service-products/naver-searchad-measurement-audit",
+      "primary_tool": "naver_searchad__measurement__audit",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "네이버 검색광고 비즈머니 잔액 조회",
+      "url": "https://xboss.biz/service-products/naver-searchad-bizmoney",
+      "primary_tool": "naver_searchad__bizmoney__read",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "네이버 검색광고 성과 보고서 조회",
+      "url": "https://xboss.biz/service-products/naver-searchad-performance",
+      "primary_tool": "naver_searchad__performance__report",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "네이버 검색광고 캠페인 만들기",
+      "url": "https://xboss.biz/service-products/naver-searchad-campaigns-create",
+      "primary_tool": "naver_searchad__campaigns__create",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "네이버 검색광고 캠페인 목록 조회",
+      "url": "https://xboss.biz/service-products/naver-searchad-campaigns",
+      "primary_tool": "naver_searchad__campaigns__read",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "네이버 검색광고 키워드 검색량 조회",
+      "url": "https://xboss.biz/service-products/naver-searchad-keywordstool",
+      "primary_tool": "naver_searchad__keywordstool__read",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "네이버 블로그 글쓰기 임시저장",
+      "url": "https://xboss.biz/service-products/naver-blog-post-draft-save",
+      "primary_tool": "naver__blog__draft__save",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "네이버 블로그 내 글 조회",
+      "url": "https://xboss.biz/service-products/naver-blog-owner-post",
+      "primary_tool": "naver__blog__owner_post__read",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "네이버 블로그 방문 통계 조회",
+      "url": "https://xboss.biz/service-products/naver-blog-owner-stats",
+      "primary_tool": "naver__blog__owner_stats__report",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "네이버 블로그 검색 조회",
+      "url": "https://xboss.biz/service-products/naver-blog-search",
+      "primary_tool": "naver_openapi__blog__search",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "연차와 연차수당 계산",
+      "url": "https://xboss.biz/service-products/labor-calc-annual-leave-calculate",
+      "primary_tool": "labor_calc__annual_leave__calculate",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "월급 실수령액 계산",
+      "url": "https://xboss.biz/service-products/labor-calc-net-pay-calculate",
+      "primary_tool": "labor_calc__net_pay__calculate",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "주휴수당 계산",
+      "url": "https://xboss.biz/service-products/labor-calc-weekly-holiday-pay-calculate",
+      "primary_tool": "labor_calc__weekly_holiday_pay__calculate",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "통합고용 고용증대 세액공제 계산",
+      "url": "https://xboss.biz/service-products/labor-calc-employment-tax-credit-calculate",
+      "primary_tool": "labor_calc__employment_tax_credit__calculate",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "퇴직금 계산",
+      "url": "https://xboss.biz/service-products/labor-calc-severance-calculate",
+      "primary_tool": "labor_calc__severance__calculate",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "마케팅 통합 보고",
+      "url": "https://xboss.biz/service-products/google-marketing-report",
+      "primary_tool": "google_marketing_pack__report_v1__generate",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "측정 연결 감사",
+      "url": "https://xboss.biz/service-products/google-measurement-audit",
+      "primary_tool": "google_marketing_pack__measurement_audit_v1__generate",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "법인세 분기 거래자료 통합 조회",
+      "url": "https://xboss.biz/service-products/corporate-tax-pack-quarter-v1-generate",
+      "primary_tool": "corporate_tax_pack__quarter_v1__generate",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "부가세 공제판정과 세무사 검토",
+      "url": "https://xboss.biz/service-products/vat-deduction-review",
+      "primary_tool": "vat__analysis__run",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "부가세 신고 자료 준비",
+      "url": "https://xboss.biz/service-products/vat-source-preparation",
+      "primary_tool": "vat__case__create",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "부가세 카드 매입 공제 변경 반영",
+      "url": "https://xboss.biz/service-products/vat-card-change-apply",
+      "primary_tool": "vat__card__review__import_and_apply",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "AI 블로그 글 자동작성",
+      "url": "https://xboss.biz/service-products/blog-autowrite-generate",
+      "primary_tool": "blog_autowrite__content__generate",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "사회보험통합징수포털 납부확인서 발급",
+      "url": "https://xboss.biz/service-products/si4n-payment-confirmation-issue",
+      "primary_tool": "si4n__payment_confirmation__issue",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "사회보험통합징수포털 보험료 조회",
+      "url": "https://xboss.biz/service-products/si4n-premium-inquiry",
+      "primary_tool": "si4n__premium__inquiry",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "신한은행 간편조회 거래내역 조회",
+      "url": "https://xboss.biz/service-products/shinhan-easy-accounts-transaction-history-search",
+      "primary_tool": "shinhan_easy__accounts__transaction_history__search",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "신한카드 기업카드 이용내역 조회",
+      "url": "https://xboss.biz/service-products/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-%EA%B8%B0%EC%97%85%EC%B9%B4%EB%93%9C-%EC%9D%B4%EC%9A%A9%EB%82%B4%EC%97%AD-%EC%A1%B0%ED%9A%8C",
+      "primary_tool": "shinhan_card__approvals__result",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "우리은행 빠른조회 거래내역 조회",
+      "url": "https://xboss.biz/service-products/woori-bank-accounts-transaction-history-search",
+      "primary_tool": "woori_bank__accounts__transaction_history__search",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "법인지방소득세 신고내역 상세 조회",
+      "url": "https://xboss.biz/service-products/wetax-tax-local-income-corporate-detail-get",
+      "primary_tool": "wetax__tax__local_income__corporate__detail__get",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "법인지방소득세 신고내역 조회",
+      "url": "https://xboss.biz/service-products/wetax-tax-local-income-corporate-history-list",
+      "primary_tool": "wetax__tax__local_income__corporate__history__list",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "법인지방소득세 신고서 원문 PDF 조회",
+      "url": "https://xboss.biz/service-products/wetax-tax-local-income-corporate-document-download",
+      "primary_tool": "wetax__tax__local_income__corporate__document__download",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "전자납부번호로 지방세 세외수입 납부대상 조회",
+      "url": "https://xboss.biz/service-products/wetax-tax-payment-lookup-query",
+      "primary_tool": "wetax__tax__payment__lookup__query",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "지방세 고지와 미납 내역 조회",
+      "url": "https://xboss.biz/service-products/wetax-tax-local-due-query",
+      "primary_tool": "wetax__tax__local__due__query",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "지방세 납부내역 조회",
+      "url": "https://xboss.biz/service-products/wetax-tax-local-payment-history-query",
+      "primary_tool": "wetax__tax__local__payment__history__query",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "지방세 납부확인서 발급",
+      "url": "https://xboss.biz/service-products/wetax-tax-local-payment-confirmation-issue",
+      "primary_tool": "wetax__tax__local__payment__confirmation__issue",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "지방세 환급금 조회",
+      "url": "https://xboss.biz/service-products/wetax-tax-local-refund-query",
+      "primary_tool": "wetax__tax__local__refund__query",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "지방세외수입 부과내역 조회",
+      "url": "https://xboss.biz/service-products/wetax-tax-non-tax-assessment-query",
+      "primary_tool": "wetax__tax__non_tax__assessment__query",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "지방소득세 특별징수 신고",
+      "url": "https://xboss.biz/service-products/wetax-tax-local-income-special-withholding-submit",
+      "primary_tool": "wetax__tax__local_income__special_withholding__submit",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "지방소득세 특별징수 신고 이력 조회",
+      "url": "https://xboss.biz/service-products/wetax-tax-local-income-special-withholding-search-history",
+      "primary_tool": "wetax__tax__local_income__special_withholding__search_history",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "건강보험료 납부확인서 신청내역 조회",
+      "url": "https://xboss.biz/service-products/gov24-health-insurance-payment-confirmation-history-query",
+      "primary_tool": "gov24__health_insurance_payment_confirmation__history__query",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "정부24 사업자등록증명원(법인) 발급",
+      "url": "https://xboss.biz/service-products/gov24-business-registration-certificate-issue",
+      "primary_tool": "gov24__business_registration_certificate__issue",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "정부24 지방세 납세증명서(법인) 발급",
+      "url": "https://xboss.biz/service-products/gov24-local-tax-certificate-issue",
+      "primary_tool": "gov24__local_tax_certificate__issue",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "중소기업확인서 발급내역 조회",
+      "url": "https://xboss.biz/service-products/sminfo-certificate-history-search",
+      "primary_tool": "sminfo__certificate__history__search",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "고용지원금 진단",
+      "url": "https://xboss.biz/service-products/subsidy-pack-diagnosis-v1-generate",
+      "primary_tool": "subsidy_pack__diagnosis_v1__generate",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "4대보험료 조회 입퇴사 신고서 작성팩",
+      "url": "https://xboss.biz/service-products/mcp-bundle-social-insurance-v1",
+      "primary_tool": null
+    },
+    {
+      "name": "국세 지방세 체납 환급금 조회팩",
+      "url": "https://xboss.biz/service-products/mcp-bundle-tax-status-v1",
+      "primary_tool": null
+    },
+    {
+      "name": "급여명세서 작성 원천세 신고팩",
+      "url": "https://xboss.biz/service-products/mcp-bundle-payroll-withholding-v1",
+      "primary_tool": null
+    },
+    {
+      "name": "부가세 신고 준비팩",
+      "url": "https://xboss.biz/service-products/mcp-bundle-vat-filing-prep-v1",
+      "primary_tool": null
+    },
+    {
+      "name": "세금계산서 현금영수증 발행팩",
+      "url": "https://xboss.biz/service-products/mcp-bundle-tax-invoice-cash-receipt-v1",
+      "primary_tool": null
+    },
+    {
+      "name": "은행 계좌 거래내역 통합조회팩",
+      "url": "https://xboss.biz/service-products/mcp-bundle-finance-card-v1",
+      "primary_tool": null
+    },
+    {
+      "name": "정부지원금 진단 신청팩",
+      "url": "https://xboss.biz/service-products/mcp-bundle-subsidy-v1",
+      "primary_tool": null
+    },
+    {
+      "name": "통합 증명서 발급팩",
+      "url": "https://xboss.biz/service-products/mcp-bundle-certificates-v1",
+      "primary_tool": null
+    },
+    {
+      "name": "Google 네이버 광고 자동화팩",
+      "url": "https://xboss.biz/service-products/mcp-bundle-ad-automation-v1",
+      "primary_tool": null
+    },
+    {
+      "name": "티스토리 글쓰기 임시저장",
+      "url": "https://xboss.biz/service-products/tistory-post-draft-save",
+      "primary_tool": "tistory__blog__draft__save",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "하나은행 빠른조회 거래내역 조회",
+      "url": "https://xboss.biz/service-products/hana-fast-account-accounts-transaction-history-search",
+      "primary_tool": "hana_fast_account__accounts__transaction_history__search",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "간이지급명세서 등 제출내역 조회",
+      "url": "https://xboss.biz/service-products/%EC%A7%80%EA%B8%89%EB%AA%85%EC%84%B8%EC%84%9C-%EB%93%B1-%EC%A0%9C%EC%B6%9C%EB%82%B4%EC%97%AD",
+      "primary_tool": "hometax__tax__payment_statement__search_submit_history",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "국세 고지 납부 내역 조회",
+      "url": "https://xboss.biz/service-products/%EC%84%B8%EA%B8%88-%EB%82%A9%EB%B6%80-%ED%99%98%EA%B8%89-%EA%B3%A0%EC%A7%80-%EC%B2%B4%EB%82%A9-%EB%82%B4%EC%97%AD",
+      "primary_tool": "hometax__tax__notice__search_history",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "국세 납부내역 조회",
+      "url": "https://xboss.biz/service-products/%EA%B5%AD%EC%84%B8-%EB%82%A9%EB%B6%80%EB%82%B4%EC%97%AD-%EC%A1%B0%ED%9A%8C",
+      "primary_tool": "hometax__tax__payment__search_history",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "국세 납부할 세액 조회",
+      "url": "https://xboss.biz/service-products/%EB%82%A9%EB%B6%80%ED%95%A0%EC%84%B8%EC%95%A1-%EC%A1%B0%ED%9A%8C%EB%82%A9%EB%B6%80",
+      "primary_tool": "hometax__tax__payment_due__search_or_pay",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "국세 민원증명 진위 확인",
+      "url": "https://xboss.biz/service-products/%EA%B5%AD%EC%84%B8-%EB%AF%BC%EC%9B%90%EC%A6%9D%EB%AA%85-%EC%A7%84%EC%9C%84-%ED%99%95%EC%9D%B8",
+      "primary_tool": "hometax__certificate__verify_original",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "국세 서비스 회원 등록여부 조회",
+      "url": "https://xboss.biz/service-products/%EA%B5%AD%EC%84%B8-%EC%84%9C%EB%B9%84%EC%8A%A4-%ED%9A%8C%EC%9B%90-%EB%93%B1%EB%A1%9D%EC%97%AC%EB%B6%80-%EC%A1%B0%ED%9A%8C",
+      "primary_tool": "hometax__session__membership_status",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "국세 전자고지 신청 현황 조회",
+      "url": "https://xboss.biz/service-products/%EC%A0%84%EC%9E%90%EA%B3%A0%EC%A7%80-%EC%8B%A0%EC%B2%AD-%ED%98%84%ED%99%A9-%EC%A1%B0%ED%9A%8C",
+      "primary_tool": "hometax__tax__electronic_notice__check_status",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "국세 증명서 내려받기",
+      "url": "https://xboss.biz/service-products/%EC%A6%9D%EB%AA%85%EC%84%9C-%EB%82%B4%EB%A0%A4%EB%B0%9B%EA%B8%B0",
+      "primary_tool": "hometax__certificate__download",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "국세 증명서 서식 지정 신청",
+      "url": "https://xboss.biz/service-products/%EC%A6%9D%EB%AA%85%EC%84%9C-%EC%84%9C%EC%8B%9D-%EC%A7%80%EC%A0%95-%EC%8B%A0%EC%B2%AD",
+      "primary_tool": "hometax__certificate__apply_with_template",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "국세 증명서 신청 처리결과 조회",
+      "url": "https://xboss.biz/service-products/%EA%B5%AD%EC%84%B8-%EC%A6%9D%EB%AA%85%EC%84%9C-%EC%8B%A0%EC%B2%AD-%EC%B2%98%EB%A6%AC%EA%B2%B0%EA%B3%BC-%EC%A1%B0%ED%9A%8C",
+      "primary_tool": "hometax__certificate__detail",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "국세 증명서 자동 신청",
+      "url": "https://xboss.biz/service-products/%EC%A6%9D%EB%AA%85%EC%84%9C-%EC%9E%90%EB%8F%99-%EC%8B%A0%EC%B2%AD",
+      "primary_tool": "hometax__certificate__apply_auto",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "국세 체납 내역 조회",
+      "url": "https://xboss.biz/service-products/%EC%B2%B4%EB%82%A9-%EC%97%B0%EC%B2%B4-%EB%82%A9%EB%B6%80-%EB%82%B4%EC%97%AD-%EC%A1%B0%ED%9A%8C",
+      "primary_tool": "hometax__tax__overdue__search_history",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "국세 환급계좌 조회",
+      "url": "https://xboss.biz/service-products/%EA%B5%AD%EC%84%B8-%ED%99%98%EA%B8%89%EA%B3%84%EC%A2%8C-%EC%A1%B0%ED%9A%8C",
+      "primary_tool": "hometax__tax__refund_account__list",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "국세 환급금 조회",
+      "url": "https://xboss.biz/service-products/%ED%99%98%EA%B8%89%EC%84%B8%EC%95%A1-%EC%A1%B0%ED%9A%8C-%EC%A0%95%EA%B8%B0%EC%8B%A0%EA%B3%A0",
+      "primary_tool": "hometax__tax__refund__search_detail",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "국세완납증명서 발급",
+      "url": "https://xboss.biz/service-products/%EA%B5%AD%EC%84%B8%EC%99%84%EB%82%A9%EC%A6%9D%EB%AA%85%EC%84%9C-%EC%8B%A0%EC%B2%AD",
+      "primary_tool": "hometax__certificate__apply__national_tax_payment",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "국세완납증명서 자동 신청 후 내려받기",
+      "url": "https://xboss.biz/service-products/%EC%A6%9D%EB%AA%85%EC%84%9C-%EC%9E%90%EB%8F%99-%EC%8B%A0%EC%B2%AD-%EB%82%B4%EB%A0%A4%EB%B0%9B%EA%B8%B0",
+      "primary_tool": "hometax__certificate__apply_auto_download",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "나의 세무대리인 조회",
+      "url": "https://xboss.biz/service-products/%EB%82%98%EC%9D%98%EC%84%B8%EB%AC%B4%EB%8C%80%EB%A6%AC%EC%9D%B8-%EC%A1%B0%ED%9A%8C",
+      "primary_tool": "hometax__tax__my_tax_agent__search",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "납세사실증명서 발급",
+      "url": "https://xboss.biz/service-products/%EB%82%A9%EC%84%B8%EC%82%AC%EC%8B%A4%EC%A6%9D%EB%AA%85%EC%84%9C-%EC%8B%A0%EC%B2%AD",
+      "primary_tool": "hometax__certificate__apply__tax_payment_record",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "법인세 중간예납 조회",
+      "url": "https://xboss.biz/service-products/%EB%B2%95%EC%9D%B8%EC%84%B8-%EC%A4%91%EA%B0%84%EC%98%88%EB%82%A9-%EC%A1%B0%ED%9A%8C",
+      "primary_tool": "hometax__tax__corporate_prepayment__search",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "부가가치세 과세표준증명원 발급",
+      "url": "https://xboss.biz/service-products/%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8-%EA%B3%BC%EC%84%B8%ED%91%9C%EC%A4%80%EC%A6%9D%EB%AA%85%EC%9B%90-%EC%8B%A0%EC%B2%AD",
+      "primary_tool": "hometax__certificate__apply__vat_standard",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "부가세 법인세 신고서 조회",
+      "url": "https://xboss.biz/service-products/%EC%84%B8%EA%B8%88-%EC%8B%A0%EA%B3%A0%EB%82%B4%EC%97%AD-%EC%A1%B0%ED%9A%8C",
+      "primary_tool": "hometax__tax__return_history__search",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "부가세 신고도움자료 조회",
+      "url": "https://xboss.biz/service-products/%EB%B6%80%EA%B0%80%EC%84%B8-%EC%8B%A0%EA%B3%A0%EB%8F%84%EC%9B%80%EC%9E%90%EB%A3%8C-%EC%A1%B0%ED%9A%8C",
+      "primary_tool": "hometax__tax__vat_filing_assistance__search",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "부가세 신고서 작성과 신고",
+      "url": "https://xboss.biz/service-products/vat-return-filing",
+      "primary_tool": "hometax__tax__vat__draft__load",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "사업자 등록사항과 관할세무서 조회",
+      "url": "https://xboss.biz/service-products/%EC%82%AC%EC%97%85%EC%9E%90-%EB%93%B1%EB%A1%9D%EC%82%AC%ED%95%AD-%EB%B0%8F-%EB%8B%B4%EB%8B%B9%EC%9E%90-%EC%95%88%EB%82%B4",
+      "primary_tool": "hometax__tax__business_registration__search_info",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "사업자등록증 재발급",
+      "url": "https://xboss.biz/service-products/%EC%82%AC%EC%97%85%EC%9E%90%EB%93%B1%EB%A1%9D%EC%A6%9D-%EC%9E%AC%EB%B0%9C%EA%B8%89-%EC%8B%A0%EC%B2%AD",
+      "primary_tool": "hometax__certificate__apply__business_registration_reissue",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "사업자등록증명원 발급",
+      "url": "https://xboss.biz/service-products/%EC%82%AC%EC%97%85%EC%9E%90%EB%93%B1%EB%A1%9D-%EC%A6%9D%EB%AA%85",
+      "primary_tool": "hometax__certificate__apply__business_registration",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "소득금액증명원 발급",
+      "url": "https://xboss.biz/service-products/%EC%A6%9D%EB%AA%85%EB%B0%9C%EA%B8%89-%EC%86%8C%EB%93%9D%EA%B8%88%EC%95%A1%EC%A6%9D%EB%AA%85%EC%9B%90",
+      "primary_tool": "hometax__certificate__apply__income_statement",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "수출실적명세서 조회",
+      "url": "https://xboss.biz/service-products/%EC%88%98%EC%B6%9C%EC%8B%A4%EC%A0%81%EB%AA%85%EC%84%B8%EC%84%9C-%EC%A1%B0%ED%9A%8C",
+      "primary_tool": "hometax__tax__export_performance__search",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "신용카드 매출자료 조회",
+      "url": "https://xboss.biz/service-products/%EC%8B%A0%EC%9A%A9%EC%B9%B4%EB%93%9C-%EB%A7%A4%EC%B6%9C%EC%9E%90%EB%A3%8C-%EC%A1%B0%ED%9A%8C",
+      "primary_tool": "hometax__tax__credit_card__search_sales_data",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "원천세 기한후신고 제출",
+      "url": "https://xboss.biz/service-products/%EC%9B%90%EC%B2%9C%EC%84%B8-%EA%B8%B0%ED%95%9C%ED%9B%84%EC%8B%A0%EA%B3%A0-%EC%A0%9C%EC%B6%9C",
+      "primary_tool": "hometax__tax__withholding__late_report__submit",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "원천세 수정신고 제출",
+      "url": "https://xboss.biz/service-products/%EC%9B%90%EC%B2%9C%EC%84%B8-%EC%88%98%EC%A0%95%EC%8B%A0%EA%B3%A0-%EC%A0%9C%EC%B6%9C",
+      "primary_tool": "hometax__tax__withholding__amendment_report__submit",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "원천세 신고 삭제신청 제출",
+      "url": "https://xboss.biz/service-products/%EC%9B%90%EC%B2%9C%EC%84%B8-%EC%8B%A0%EA%B3%A0-%EC%82%AD%EC%A0%9C%EC%8B%A0%EC%B2%AD-%EC%A0%9C%EC%B6%9C",
+      "primary_tool": "hometax__tax__withholding__delete_request__submit",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "원천세 신고 접수 내역 조회",
+      "url": "https://xboss.biz/service-products/%EC%9B%90%EC%B2%9C%EC%84%B8-%EC%8B%A0%EA%B3%A0-%EC%A0%91%EC%88%98-%EB%82%B4%EC%97%AD-%EC%A1%B0%ED%9A%8C",
+      "primary_tool": "hometax__tax__withholding__regular_report__history",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "원천세 전자파일 변환신고 제출",
+      "url": "https://xboss.biz/service-products/%EC%9B%90%EC%B2%9C%EC%84%B8-%EC%A0%84%EC%9E%90%ED%8C%8C%EC%9D%BC-%EB%B3%80%ED%99%98%EC%8B%A0%EA%B3%A0-%EC%A0%9C%EC%B6%9C",
+      "primary_tool": "hometax__tax__withholding__file_conversion__submit",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "원천세 정기신고 제출",
+      "url": "https://xboss.biz/service-products/%EC%9B%90%EC%B2%9C%EC%84%B8-%EC%A0%95%EA%B8%B0%EC%8B%A0%EA%B3%A0-%EC%A0%9C%EC%B6%9C",
+      "primary_tool": "hometax__tax__withholding__regular_report__submit",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "전자세금계산서 발급사실 조회",
+      "url": "https://xboss.biz/service-products/%EC%A0%84%EC%9E%90%EC%84%B8%EA%B8%88%EA%B3%84%EC%82%B0%EC%84%9C-%EB%B0%9C%EA%B8%89%EC%82%AC%EC%8B%A4-%EC%A1%B0%ED%9A%8C",
+      "primary_tool": "hometax__etax__invoice__verify_issue_fact",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "전자세금계산서 발행",
+      "url": "https://xboss.biz/service-products/%EC%A0%84%EC%9E%90%EC%84%B8%EA%B8%88%EA%B3%84%EC%82%B0%EC%84%9C-%EB%B0%9C%ED%96%89",
+      "primary_tool": "hometax__etax__invoice__issue",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "전자세금계산서 수정 취소",
+      "url": "https://xboss.biz/service-products/%EC%A0%84%EC%9E%90%EC%84%B8%EA%B8%88%EA%B3%84%EC%82%B0%EC%84%9C-%EB%B0%9C%ED%96%89%EC%B7%A8%EC%86%8C",
+      "primary_tool": "hometax__etax__invoice__modify",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "전자세금계산서 조회",
+      "url": "https://xboss.biz/service-products/%EC%A0%84%EC%9E%90%EC%84%B8%EA%B8%88%EA%B3%84%EC%82%B0%EC%84%9C-%EB%AA%A9%EB%A1%9D",
+      "primary_tool": "hometax__etax__invoice__search_list",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "전자세금계산서 합계표 조회",
+      "url": "https://xboss.biz/service-products/%EC%A0%84%EC%9E%90%EC%84%B8%EA%B8%88%EA%B3%84%EC%82%B0%EC%84%9C-%ED%95%A9%EA%B3%84%ED%91%9C",
+      "primary_tool": "hometax__etax__invoice__search_summary",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "중소기업 취업자 소득세 감면 명세 조회",
+      "url": "https://xboss.biz/service-products/%EC%A4%91%EC%86%8C%EA%B8%B0%EC%97%85-%EC%B7%A8%EC%97%85%EC%9E%90-%EC%86%8C%EB%93%9D%EC%84%B8-%EA%B0%90%EB%A9%B4-%EB%AA%85%EC%84%B8-%EC%A1%B0%ED%9A%8C",
+      "primary_tool": "hometax__tax__employee_relief__search",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "지급명세서 조회",
+      "url": "https://xboss.biz/service-products/%EC%A7%80%EA%B8%89%EB%AA%85%EC%84%B8%EC%84%9C-%EC%A1%B0%ED%9A%8C",
+      "primary_tool": "hometax__tax__payment_statement__search",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "폐업사실증명서 발급",
+      "url": "https://xboss.biz/service-products/%ED%8F%90%EC%97%85%EC%82%AC%EC%8B%A4%EC%A6%9D%EB%AA%85%EC%84%9C-%EC%8B%A0%EC%B2%AD",
+      "primary_tool": "hometax__certificate__apply__business_closure",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "표준재무제표증명원 발급",
+      "url": "https://xboss.biz/service-products/%ED%91%9C%EC%A4%80%EC%9E%AC%EB%AC%B4%EC%A0%9C%ED%91%9C%EC%A6%9D%EB%AA%85%EC%9B%90-%EC%8B%A0%EC%B2%AD",
+      "primary_tool": "hometax__certificate__apply__financial_statement",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "현금영수증 매입 내역 조회",
+      "url": "https://xboss.biz/service-products/%ED%98%84%EA%B8%88%EC%98%81%EC%88%98%EC%A6%9D-%EC%82%AC%EC%97%85%EC%9A%A9-%EC%8B%A0%EC%9A%A9%EC%B9%B4%EB%93%9C-%EB%A7%A4%EC%9E%85%EC%84%B8%EC%95%A1-%EA%B3%B5%EC%A0%9C-%ED%99%95%EC%9D%B8-%EB%B3%80%EA%B2%BD-%EC%A1%B0%ED%9A%8C",
+      "primary_tool": "hometax__cash_receipt__purchase__search_history",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "현금영수증 매출 내역 조회",
+      "url": "https://xboss.biz/service-products/%ED%98%84%EA%B8%88%EC%98%81%EC%88%98%EC%A6%9D-%EB%A7%A4%EC%B6%9C%EB%82%B4%EC%97%AD",
+      "primary_tool": "hometax__cash_receipt__sales__search_history",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "현금영수증 발급",
+      "url": "https://xboss.biz/service-products/%ED%98%84%EA%B8%88%EC%98%81%EC%88%98%EC%A6%9D-%EB%B0%9C%ED%96%89",
+      "primary_tool": "hometax__cash_receipt__issue_individual",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "현금영수증 발급사실 조회",
+      "url": "https://xboss.biz/service-products/%ED%98%84%EA%B8%88%EC%98%81%EC%88%98%EC%A6%9D-%EB%B0%9C%EA%B8%89%EC%82%AC%EC%8B%A4-%EC%A1%B0%ED%9A%8C",
+      "primary_tool": "hometax__cash_receipt__verify_issue_fact",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "홈택스 거래처 목록 조회",
+      "url": "https://xboss.biz/service-products/%EC%A0%84%EC%9E%90%EC%84%B8%EA%B8%88%EA%B3%84%EC%82%B0%EC%84%9C-%EA%B1%B0%EB%9E%98%EC%B2%98-%EA%B4%80%EB%A6%AC",
+      "primary_tool": "hometax__tax__trade_partner__search_list",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "휴업사실증명서 발급",
+      "url": "https://xboss.biz/service-products/%ED%9C%B4%EC%97%85%EC%82%AC%EC%8B%A4%EC%A6%9D%EB%AA%85%EC%84%9C-%EC%8B%A0%EC%B2%AD",
+      "primary_tool": "hometax__certificate__apply__business_suspension",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "환급금 세액공제 지원금 통합 진단",
+      "url": "https://xboss.biz/service-products/hidden-money-pack-report-v1-generate",
+      "primary_tool": "hidden_money_pack__report_v1__generate",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "BC카드 기업카드 이용내역 조회",
+      "url": "https://xboss.biz/service-products/bc%EC%B9%B4%EB%93%9C-%EA%B8%B0%EC%97%85%EC%B9%B4%EB%93%9C-%EC%9D%B4%EC%9A%A9%EB%82%B4%EC%97%AD-%EC%A1%B0%ED%9A%8C",
+      "primary_tool": "bc_biz_card__approvals__result",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "구글 애널리틱스 속성 관리",
+      "url": "https://xboss.biz/service-products/google-analytics-measurement-create",
+      "primary_tool": "google__analytics__measurement__create",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "구글 애즈 검색 캠페인 관리",
+      "url": "https://xboss.biz/service-products/google-ads-search-campaign-create",
+      "primary_tool": "google__ads__search__campaign__create",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "구글 애즈 광고 성과 조회",
+      "url": "https://xboss.biz/service-products/google-ads-channels-report",
+      "primary_tool": "google__ads__channels__report",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "구글 애즈 광고 영상 관리",
+      "url": "https://xboss.biz/service-products/google-ads-video-upload",
+      "primary_tool": "google__ads__video__upload",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "구글 애즈 광고그룹 광고 키워드 조회",
+      "url": "https://xboss.biz/service-products/google-ads-campaign-detail-read",
+      "primary_tool": "google__ads__campaign__detail__read",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "구글 애즈 디맨드젠 캠페인 관리",
+      "url": "https://xboss.biz/service-products/google-ads-demand-gen-campaign-create",
+      "primary_tool": "google__ads__demand_gen__campaign__create",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "구글 애즈 디스플레이 캠페인 관리",
+      "url": "https://xboss.biz/service-products/google-ads-display-campaign-create",
+      "primary_tool": "google__ads__display__campaign__create",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "구글 애즈 PMAX 캠페인 관리",
+      "url": "https://xboss.biz/service-products/google-ads-pmax-campaign-create",
+      "primary_tool": "google__ads__pmax__campaign__create",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "서치 콘솔 검색 실적 조회",
+      "url": "https://xboss.biz/service-products/google-search-performance",
+      "primary_tool": "google__search_console__performance",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "서치 콘솔 사이트 등록과 사이트맵 제출",
+      "url": "https://xboss.biz/service-products/google-search-console-site-add",
+      "primary_tool": "google__search_console__site__add",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "서치 콘솔 색인 상태 조회",
+      "url": "https://xboss.biz/service-products/google-index-status",
+      "primary_tool": "google__search_console__index_status",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "웹사이트 성과 조회",
+      "url": "https://xboss.biz/service-products/google-analytics-report",
+      "primary_tool": "google__analytics__report",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "유튜브 영상 관리",
+      "url": "https://xboss.biz/service-products/google-youtube-video-update",
+      "primary_tool": "google__youtube__video__update",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "유튜브 채널 성과 조회",
+      "url": "https://xboss.biz/service-products/google-youtube-analytics-report",
+      "primary_tool": "google__youtube__analytics__report",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "Google 측정 설정 진단",
+      "url": "https://xboss.biz/service-products/google-analytics-measurement-audit",
+      "primary_tool": "google__analytics__measurement__audit",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "GTM 태그 설정 점검",
+      "url": "https://xboss.biz/service-products/google-tag-manager-tag-audit",
+      "primary_tool": "google__tag_manager__tag__audit",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "GTM 태그 편집과 게시",
+      "url": "https://xboss.biz/service-products/google-tag-manager-tag-create",
+      "primary_tool": "google__tag_manager__tag__create",
+      "xlsx_option": false,
+      "confirmation_token_field": true
+    },
+    {
+      "name": "IBK기업은행 빠른조회 계좌 잔액 요약 조회",
+      "url": "https://xboss.biz/service-products/ibk-fast-account-accounts-quick-summary-get",
+      "primary_tool": "ibk_fast_account__accounts__quick_summary__get",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "KB국민은행 빠른조회 거래내역 조회",
+      "url": "https://xboss.biz/service-products/kb-fast-account-accounts-transaction-history-search",
+      "primary_tool": "kb_fast_account__accounts__transaction_history__search",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "KB국민카드 기업카드 이용내역 조회",
+      "url": "https://xboss.biz/service-products/kb-biz-card-approvals-result",
+      "primary_tool": "kb_biz_card__approvals__result",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "NH농협은행 빠른조회 거래내역 조회",
+      "url": "https://xboss.biz/service-products/nh-fast-account-transaction-history-search",
+      "primary_tool": "nh_fast_account__transaction_history__search",
+      "xlsx_option": true,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "NH농협카드 기업카드 이용내역 조회",
+      "url": "https://xboss.biz/service-products/nh%EB%86%8D%ED%98%91%EC%B9%B4%EB%93%9C-%EA%B8%B0%EC%97%85%EC%B9%B4%EB%93%9C-%EC%9D%B4%EC%9A%A9%EB%82%B4%EC%97%AD-%EC%A1%B0%ED%9A%8C",
+      "primary_tool": "nh_biz_card__approvals__result",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "광고 개선 제안",
+      "url": "https://xboss.biz/service-products/marketing-optimization-suggest",
+      "primary_tool": "marketing__optimization__suggest",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "ROAS 마케팅 성과 보고",
+      "url": "https://xboss.biz/service-products/marketing-growth-review",
+      "primary_tool": "marketing__growth_review__compute",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    }
+  ]
+}

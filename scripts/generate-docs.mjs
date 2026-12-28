@@ -1,3 +1,4 @@
+import { previousPage } from './previous-products.mjs';
 import { readFile, writeFile, mkdir, readdir, lstat, unlink } from 'node:fs/promises';
 import { resolve, relative, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,17 +10,17 @@ const tick = String.fromCharCode(96);
 const inline = (s) => tick + s + tick;
 const code = (s) => tick.repeat(3) + 'sh\n' + s + '\n' + tick.repeat(3);
 const md = (s) => String(s).replace(/\\/g, '\\\\').replace(/([[\]|])/g, '\\$1').replace(/[\r\n]+/g, ' ');
-const detailLink = (p) => '[' + md(p.name) + '](' + encodeURI(productDocumentPath(p)) + ')';
+const detailLink = (p) => '[' + md(documentText(p.name)) + '](' + encodeURI(productDocumentPath(p)) + ')';
 
 function indexMarkdown(products) {
   const output = [];
   for (const [category, records] of Map.groupBy(products, (p) => p.category)) {
     output.push('### ' + md(category), '');
-    for (const p of records.filter((p) => p.kind === 'product')) output.push('- ' + detailLink(p) + ' — ' + md(p.summary));
+    for (const p of records.filter((p) => p.kind === 'product')) output.push('- ' + detailLink(p) + ' — ' + md(documentText(p.summary)));
     const steps = records.filter((p) => p.kind === 'step');
     if (steps.length) {
       output.push('', '#### 화면 단계', '', '아래 항목은 업무 과정의 중간 단계입니다.', '');
-      for (const p of steps) output.push('- ' + detailLink(p) + ' — ' + md(p.summary));
+      for (const p of steps) output.push('- ' + detailLink(p) + ' — ' + md(documentText(p.summary)));
     }
     output.push('');
   }
@@ -58,13 +59,16 @@ export async function generateDocs() {
     ['증명서-자동-신청-내려받기', '국세완납증명서 신청부터 PDF 받기까지'],
     ['naver-searchad-performance', '네이버 검색광고 성과 조회'],
     ['google-marketing-report', '측정 진단·웹사이트 성과·검색 실적을 보고서로'],
-    ['marketing-budget-limit-get', '조직에 설정한 하루 광고 예산과 입찰가 한도 확인'],
+    ['google-measurement-audit', '광고와 웹사이트의 전환 측정 연결 점검'],
+    ['comwel-info-workplace-insurance-enrollment-search', '사업장의 고용보험과 산재보험 가입 상태 확인'],
+    ['corporate-tax-pack-quarter-v1-generate', '법인세 결산용 분기별 매출과 매입, 납부 자료 수집'],
+    ['전자세금계산서-목록', '홈택스 매출과 은행 입금을 대조할 엑셀 자료 준비'],
   ];
   const preferred = highlights.map(([slug]) => slug);
   const featured = preferred.map((slug) => products.find((p) => p.slug === slug && p.kind === 'product'));
   if (featured.some((p) => !p)) throw new Error('대표 상품의 공개 목록이 변경되었습니다. 현재 상품을 확인하세요.');
   const index = indexMarkdown(products);
-  const examples = featured.map((p, i) => '| ' + detailLink(p) + ' | ' + md(highlights[i][1]) + ' |').join('\n');
+  const examples = featured.map((p, i) => '| ' + detailLink(p) + ' | ' + md(documentText(highlights[i][1])) + ' |').join('\n');
   const startCommands = [
     'node bin/xboss.mjs search "세금계산서"',
     'node bin/xboss.mjs search "4대보험"',
@@ -74,26 +78,32 @@ export async function generateDocs() {
     'node bin/xboss.mjs schema register-xlsx --anonymous --template',
   ].join('\n');
   const intro = [
-    MARKER, '# XBOSS Connect | 홈택스, 4대보험, 정부24, 은행, 위택스 등 15개 이상 기관과 플랫폼 업무 자동화', '',
-    '![XBOSS Connect — 찾던 업무 데이터, 지금 쓰는 AI와 코드에서.](docs/assets/banner.svg)', '',
-    '**흩어진 기관 업무를, 지금 쓰는 AI에서 결과까지.**', '',
-    '홈택스, 4대보험, 정부24, 은행, 위택스 등 15개 이상 기관과 플랫폼의 업무를 연결합니다.', '',
-    '전자세금계산서와 현금영수증, 4대보험과 급여명세서, 은행과 기업카드 조회, 고용지원금, 거래처 확인, 광고 성과까지.',
-    'XBOSS의 **업무 상품 ' + count + '개**를 한곳에서 탐색할 수 있습니다.', '',
-    '**먼저 결과를 보고 싶다면** [n8n 가상 급여 마감 예제 실행](https://n8n.io/workflows/22207-xboss/). API 키 없이 대사표와 직원별 급여명세서 검토본 ZIP을 만들어 볼 수 있습니다.', '',
-    '**내 AI에서 사용하려면** [사용하는 앱의 연결 방법 보기](docs/ai-connect.md). Codex, ChatGPT, Claude, Cursor, Gemini CLI의 설정과 첫 호출을 확인할 수 있습니다.', '',
-    '[상품 찾기](#전체-상품) · [코드로 시작](docs/quickstart.md) · [English](README.en.md)', '',
-    '[내 업무에 맞는 활용법과 시작 경로](docs/use-cases.md)에서 사업 운영, 직원 입퇴사, 자금 확인, 마케팅 분석과 서비스 개발에 맞는 업무를 고르세요.', '',
+    MARKER,
+    "# 엑스보스(XBOSS) Connect | 홈택스, 4대보험, 정부24, 은행, 위택스 업무 자동화",
+    "",
+    "![엑스보스 XBOSS Connect](docs/assets/banner.svg)",
+    "",
+    "홈택스 전자세금계산서와 은행 입금이 맞지 않을 때 어떤 내역을 대조해야 할까요? 건강보험 EDI와 국민연금 EDI에서 사업장 고지내역을 확인하려면 어떤 연결이 필요할까요? 필요한 결과에 따라 시작하세요.",
+    "",
+    "| 원하는 결과 | 시작하기 |",
+    "| --- | --- |",
+    "| 급여대장 검산, 매출과 입금 대조, 증명서 준비 | [ChatGPT와 Codex 한국어 가이드](https://chatgpt.com/plugins/plugins_6b05567614a08191b72405acd41975f6)에서 가상 자료로 질문하세요. 기관에 직접 접속하지 않습니다. |",
+    "| 마감표와 비교한 엑셀, 직원별 급여명세서 검토본 | [n8n 가상 급여 마감 예제](https://n8n.io/workflows/22207-xboss/)를 실행하세요. 내장 예제에는 XBOSS API 키가 필요 없습니다. |",
+    "| 세금계산서, 4대보험료, 은행 거래내역과 기업카드 승인내역, 거래처와 입찰 자격, 고용지원금, 광고 성과 | [업무별 상품 찾기](docs/업무별-상품.md)에서 원하는 결과와 준비 사항을 확인하세요. |",
+    "| 사내 서비스와 AI 에이전트에 업무 연결 | [한국어 질문으로 MCP 도구 찾기](docs/agent-discovery.md)에서 후보를 고르고 연결한 계정의 권한과 입력 조건을 확인하세요. |",
+    "",
+    "[사용하는 앱의 연결 방법](docs/ai-connect.md) / [API 개발 시작](docs/quickstart.md) / [현재 공식 상품 목록](https://xboss.biz/service-products?utm_source=github&utm_medium=repository&utm_campaign=xboss_connect&utm_content=readme_catalog) / [English](README.en.md)",
+    "",
     '## 이런 업무부터 찾아보세요', '',
     '| 필요한 업무 | 얻는 결과 |', '| --- | --- |', examples, '',
-    '4대보험 취득·상실 초안, 지원 은행 거래내역 등 다른 업무도 [전체 상품](PRODUCTS.md)에서 찾을 수 있습니다.',
+    '[업무별 상품 찾기](docs/업무별-상품.md)에서 원하는 결과를 고르세요. [이전 버전 사용자 안내](docs/migration.md)에는 상품 통합과 4대보험 신고 전 주의사항이 있습니다.',
     '상품별 입력과 기관 연결 요건을 확인하세요. 신고 초안은 최종 제출과 구분하고, 실제 발행·제출은 내용을 확인한 뒤 진행하세요.', '',
     '## 가장 편한 방법으로 시작하세요', '',
     '- **브라우저에서:** 아래에서 상품을 고르고 상품별 시작 링크를 여세요.',
     '- **AI에서:** [연결 안내](docs/ai-connect.md)에 따라 공식 MCP를 연결하세요. 현재 도구 목록으로 지원 업무와 입력을 확인할 수 있습니다.',
     '- **코드에서:** 이 저장소의 ZIP을 내려받아 압축을 풀고, 해당 폴더에서 아래 명령을 실행하세요. Node.js 22 이상이 필요합니다.', '',
     code(startCommands), '',
-    '검색과 공개 연결 확인은 계정 없이 사용할 수 있습니다.',
+    '검색과 공개 연결 확인은 계정 없이 사용할 수 있습니다. 묶음 상품은 개별 업무를 먼저 선택하세요.',
     '선택한 상품의 입력은 ' + inline('schema') + '로 확인하세요. ' + inline('--template') + '의 ' + inline('null') + '은 실행 전에 실제 값으로 채웁니다.',
     '실제 업무는 [시작 안내](docs/quickstart.md)에 따라 연결 정보를 설정한 뒤 실행하세요.', '',
     '## 연결 방식', '',
@@ -104,7 +114,7 @@ export async function generateDocs() {
     '기관 연결과 업무 처리는 XBOSS 서비스에서 수행합니다.',
     '이 저장소는 공개 API 호출 코드와 사용 안내를 제공합니다.', '',
     '## 전체 상품', '',
-    updated + ' 공식 공개 목록 확인: **업무 상품 ' + count + '개 · 화면 단계 ' + steps + '개**.',
+    updated + ' 기준 업무 상품 **' + count + '개**. [상품별 대표 도구](docs/product-tools.ko.json)에서 도구를 찾고 실행 전에 현재 연결의 입력 조건과 권한을 확인하세요.',
     '상품명은 모두 아래에 텍스트로 수록했습니다. 브라우저 찾기와 저장소 검색으로도 찾을 수 있습니다.', '',
     index, '## 도움말', '',
     '[시작 안내](docs/quickstart.md) · [연결 문제 해결](docs/troubleshooting.md) · [공식 개발 문서](https://developer.xdata.kr) · [서비스 문의](https://xboss.biz/service-inquiry)', '',
@@ -114,8 +124,8 @@ export async function generateDocs() {
   await write('README.md', intro);
   await write('PRODUCTS.md', [
     MARKER, '# XBOSS 전체 상품 | 홈택스, 4대보험, 정부24, 은행, 위택스 등 15개 이상 기관과 플랫폼', '', '**필요한 업무를 찾고, 해당 상품에서 바로 시작하세요.**', '',
-    updated + ' 확인: 업무 상품 ' + count + '개와 화면 단계 ' + steps + '개입니다.',
-    '화면 단계는 독립 업무 상품 수와 구분했습니다.', '',
+    updated + ' 기준 업무 상품 ' + count + '개입니다.',
+    '현재 상품별 준비 사항과 [이전 주소 안내](docs/migration.md)를 확인하세요.', '',
     '[무료로 시작하기](https://xboss.biz/auth/signup) · [AI 연결](docs/ai-connect.md) · [코드 시작](docs/quickstart.md)', '', index
   ]);
   await write('README.en.md', [
@@ -139,28 +149,33 @@ export async function generateDocs() {
   for (const entry of await readdir(join(ROOT, 'docs/products'), { withFileTypes: true })) {
     if (expected.has(entry.name)) continue;
     if (!entry.isFile() || !entry.name.endsWith('.md')) throw new Error('상품 문서 폴더에 알 수 없는 파일이 있습니다.');
-    const old = await readFile(join(ROOT, 'docs/products', entry.name), 'utf8');
+    const old = await readFile(join(ROOT, 'docs/products', entry.name), 'utf8').then(text => text.replace(/\r\n/g, '\n'));
+    const page = previousPage(entry.name.slice(0, -3));
+    if (page && (old.startsWith(MARKER + '\n') || old === page)) {
+      await writeFile(join(ROOT, 'docs/products', entry.name), page);
+      continue;
+    }
     if (!old.startsWith(MARKER + '\n')) throw new Error('자동 생성하지 않은 문서는 지울 수 없습니다.');
     await unlink(join(ROOT, 'docs/products', entry.name));
   }
   for (const p of products) {
     const connection = p.mcp.enabled && p.mcp.name
       ? 'MCP 도구명: ' + inline(p.mcp.name) + '. 실제 연결 후 도구 목록에서 현재 입력 스키마와 이용 가능 여부를 확인하세요.'
-      : 'AI에서 이용 가능한 업무는 실제 연결 후 도구 목록에서 확인하세요.';
+      : '단일 대표 도구가 지정되지 않았습니다. [업무별 상품 찾기](../업무별-상품.md)와 현재 연결의 도구 목록에서 확인하세요.';
     const payrollHelp = p.slug === 'register-xlsx' ? [
       '- 월별 급여대장 XLSX는 ' + inline('payroll_artifact__register_xlsx') + '로 생성합니다.',
       '- 직원별 급여명세서 XLSX는 ' + inline('payroll_artifact__payslip_xlsx') + '로 따로 생성합니다. 지급일과 사업장 정보도 필요합니다.',
       '- 금액과 공제 내역을 준비한 뒤 파일로 만듭니다. [가상 데이터로 급여 마감 대사 체험](https://n8n.io/workflows/22207-xboss/)을 먼저 해볼 수 있습니다.', ''
     ] : [];
     await write(productDocumentPath(p), [
-      MARKER, '# ' + md(p.name), '', md(p.summary), '', '**분야:** ' + md(p.category), '',
+      MARKER, '# ' + md(documentText(p.name)), '', md(documentText(p.summary)), '', '**분야:** ' + md(p.category), '',
       ...(p.kind === 'step' ? ['이 항목은 업무 과정의 중간 화면 단계입니다. 전체 업무 흐름은 공식 상품 안내를 확인하세요.', ''] : []),
       '[이 상품으로 시작하기](' + productStartUrl(p, { source: 'github' }) + ') · [공식 상품 안내](' + productInfoUrl(p, { source: 'github' }) + ')', '',
       'XBOSS는 무료로 시작할 수 있습니다. 이 상품의 준비 사항과 이용 조건은 시작 과정에서 확인하세요.', '',
       '## AI와 코드에서 사용하기', '',
       '[AI 연결 안내](../ai-connect.md) · [코드 시작 안내](../quickstart.md)', '',
       connection, '', ...payrollHelp,
-      'REST 실행 식별자: provider ' + inline(p.provider) + ', action ' + inline(p.action) + '.',
+      p.action.startsWith('mcp_bundle.') ? '여러 업무를 묶은 안내입니다. 상세에서 실행할 업무를 먼저 고르세요.' : 'REST 실행 식별자: provider ' + inline(p.provider) + ', action ' + inline(p.action) + '.',
       '공식 상품 안내에서 필요한 기관 연결과 입력값을 확인한 뒤 실행하세요.', '',
       code('node bin/xboss.mjs show "' + p.slug + '"'), '',
       '[같은 분야의 상품 찾기](../../PRODUCTS.md) · [연결 문제 해결](../troubleshooting.md)'

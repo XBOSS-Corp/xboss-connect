@@ -11,6 +11,9 @@ export async function loadCatalog(url = new URL('../catalog/public-products.json
 const normalize = (value) => String(value).normalize('NFKC').toLocaleLowerCase('ko').replace(/\s+/g, ' ').trim();
 
 function publicSearchTerms(product) {
+  // Only per-transaction lookups cover the lines used for deposit reconciliation.
+  if (product.action?.endsWith('.transaction_history.search') && product.name.includes('은행')) return '은행 입금 출금 거래내역';
+  if (product.slug === 'google-measurement-audit' && product.provider === 'google_marketing_pack') return 'Google 구글 측정 전환 설정';
   // The official product page lists advertising cost as an output and a use case.
   // https://xboss.biz/service-products/naver-searchad-performance
   return product.slug === 'naver-searchad-performance' && product.provider === 'naver_searchad'
@@ -24,7 +27,7 @@ export function searchProductPage(products, query, { limit = 20, includeSteps = 
     const name = normalize(p.name);
     const text = normalize([p.name, p.summary, p.category, p.provider, p.action, p.slug, publicSearchTerms(p)].join(' '));
     if (!terms.every((term) => text.includes(term))) return null;
-    return { product: p, score: terms.reduce((score, term) => score + (name.includes(term) ? 10 : 1), 0) };
+    return { product: p, score: (name === normalize(query) ? 1000 : 0) + terms.reduce((score, term) => score + (name.includes(term) ? 10 : 1), 0) };
   }).filter(Boolean).sort((a, b) => b.score - a.score || a.product.name.localeCompare(b.product.name, 'ko'));
   return { products: matches.slice(0, limit).map((row) => row.product), total: matches.length };
 }

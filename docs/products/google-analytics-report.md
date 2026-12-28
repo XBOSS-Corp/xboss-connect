@@ -1,7 +1,7 @@
 <!-- Generated from catalog/public-products.json. -->
 # 웹사이트 성과 조회
 
-고른 기간의 방문과 이용 지표를 표로 받아 갑니다.
+선택한 기간의 방문과 이용 지표를 표로 받아 갑니다.
 
 **분야:** Google 마케팅
 

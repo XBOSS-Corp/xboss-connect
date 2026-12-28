@@ -1,5 +1,5 @@
 <!-- Generated from catalog/public-products.json. -->
-# 색인 상태 조회
+# 서치 콘솔 색인 상태 조회
 
 페이지 하나가 검색에 등록돼 있는지, 막혀 있다면 무엇이 막는지 알려 줍니다.
 
