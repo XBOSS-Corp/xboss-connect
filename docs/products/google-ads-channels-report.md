@@ -1,5 +1,5 @@
 <!-- Generated from catalog/public-products.json. -->
-# 광고 네 채널 합본 성과 조회
+# 구글 애즈 광고 성과 조회
 
 광고 계정과 기간, 지표를 정하면 검색, 디스플레이, Performance Max, Demand Gen 네 유형의 성과를 함께 받습니다.
 

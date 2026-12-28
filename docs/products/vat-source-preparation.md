@@ -1,5 +1,5 @@
 <!-- Generated from catalog/public-products.json. -->
-# 부가세 원천, 기관원본 준비
+# 부가세 신고 자료 준비
 
 흩어진 매출과 매입 자료를 한 번에 끌어와 부가세 신고 준비 상태로 모읍니다.
 

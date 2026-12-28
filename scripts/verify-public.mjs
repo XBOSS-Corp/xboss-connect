@@ -1,3 +1,4 @@
+import { previousPage } from './previous-products.mjs';
 import { lstat, readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -238,7 +239,8 @@ function verifyCatalog(files, issues, warnings) {
   }
   for (const fileName of files.keys()) {
     const match = /^docs\/products\/(.+)\.md$/.exec(fileName);
-    if (match && !slugs.has(match[1])) issue(issues, 'ORPHAN_PRODUCT_DOC', fileName, null, 'A product document has no corresponding public catalog record.');
+    if (match && !slugs.has(match[1]) && (previousPage(match[1]) === null ||
+        files.get(fileName).replace(/\r\n/g, '\n') !== previousPage(match[1]))) issue(issues, 'ORPHAN_PRODUCT_DOC', fileName, null, 'A product document has no corresponding public catalog record.');
   }
   return { records: catalog.products.length, products: productCount, steps: stepCount };
 }

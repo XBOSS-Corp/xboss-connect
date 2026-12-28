@@ -10,7 +10,7 @@
 
 ## 업무별 연결 예시
 
-아래는 2026년 12월 21일의 대표 후보입니다. 상품 하나에 여러 단계의 도구가 연결될 수 있습니다. 각 도구가 요구하는 선행 단계까지 확인하세요. [전체 상품과 사용 조건](https://xboss.biz/service-products?utm_source=github&utm_medium=repository&utm_campaign=xboss_connect&utm_content=mcp_guide)에서 제공 범위를 확인할 수 있습니다.
+아래는 2026년 12월 28일의 대표 후보입니다. 상품 하나에 여러 단계의 도구가 연결될 수 있습니다. 각 도구가 요구하는 선행 단계까지 확인하세요. [전체 상품과 사용 조건](https://xboss.biz/service-products?utm_source=github&utm_medium=repository&utm_campaign=xboss_connect&utm_content=mcp_guide)에서 제공 범위를 확인할 수 있습니다.
 
 | 찾는 결과 | 상품 안내 | 공개 도구 식별자 |
 |---|---|---|
@@ -87,12 +87,22 @@
 
 ### 신고와 자료 반영 전에 확인할 사항
 
-위택스 특별징수 신고 제출과 취소, 부가세 카드 검토 반영의 확인 방식이 변경됐습니다. 이전의 단순 동의 입력으로 진행하지 마세요. 첫 요청으로 받은 미리보기에서 대상, 금액, 처리 결과와 취소 가능 여부를 사용자에게 보여 주세요. 사용자가 그 내용에 동의한 경우에만 같은 입력과 새로 발급된 `confirmation_token`으로 한 번 진행합니다. 토큰은 10분 뒤 만료되며 한 번만 사용할 수 있습니다. 채팅, 예시 파일, 로그에 남기지 마세요. 실행 결과가 불분명하면 이력을 먼저 확인하고 임의로 재전송하지 마세요.
+위택스 특별징수 신고 제출과 취소, 부가세 카드 검토 반영의 확인 방식이 변경됐습니다. 이전의 단순 동의 입력으로 진행하지 마세요. 첫 요청으로 받은 미리보기에서 대상, 금액, 처리 결과와 취소 가능 여부를 사용자에게 보여 주세요. 사용자가 그 내용에 동의한 경우에만 같은 입력과 새로 발급된 `confirmation_token`으로 한 번 진행합니다. 토큰의 사용 기한과 조건은 서버 응답을 따릅니다. 채팅, 예시 파일, 로그에 남기지 마세요. 실행 결과가 불분명하면 이력을 먼저 확인하고 임의로 재전송하지 마세요.
 
 - 카드 검토파일 반입 및 기관반영 `vat__card__review__import_and_apply`
 - 지방소득세 특별징수 신고 취소 `wetax__tax__local_income__special_withholding__cancel`
 - 지방소득세 특별징수 신고 `wetax__tax__local_income__special_withholding__submit`
 
-### 광고 측정 설정 점검
+### 측정 설정, 사업장과 세무 자료 점검
 
 Google 측정 설정을 점검할 때는 `google_marketing_pack__measurement_audit_v1__generate`의 현재 입력 조건과 연결 권한을 확인하세요. 이 기능을 광고비 변경이나 캠페인 게시 절차로 사용하지 마세요.
+
+- 고용보험 산재보험 사업장 가입정보 조회 `comwel__info__workplace_insurance_enrollment__search`
+
+- 법인세 분기 거래자료 통합 조회 `corporate_tax_pack__quarter_v1__generate`
+
+- 정부24 사업자등록증명원(법인) 발급 `gov24__business_registration_certificate__issue`
+
+### 조회 결과를 엑셀로 받을 때
+
+전자세금계산서, 신용카드 매출자료, 현금영수증 매출 내역과 법인지방소득세 신고내역 조회는 현재 입력에서 `output_formats`에 `xlsx`가 허용됩니다. 연결한 계정의 스키마를 다시 확인하고 파일이 필요할 때만 선택하세요. [상품별 도구 목록](product-tools.ko.json)에서 선택 항목을 확인할 수 있습니다.

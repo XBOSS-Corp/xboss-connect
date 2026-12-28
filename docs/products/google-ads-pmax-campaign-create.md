@@ -1,7 +1,7 @@
 <!-- Generated from catalog/public-products.json. -->
-# Performance Max 캠페인 만들기
+# 구글 애즈 PMAX 캠페인 관리
 
-이름과 예산, 연결 페이지, 제목과 설명, 이미지와 로고 번호를 넣으면 멈춘 상태의 Performance Max 캠페인을 만듭니다.
+이름과 예산, 연결 페이지, 제목과 설명, 이미지와 로고 번호를 입력하면 멈춘 상태의 Performance Max 캠페인을 만듭니다.
 
 **분야:** Google 마케팅
 

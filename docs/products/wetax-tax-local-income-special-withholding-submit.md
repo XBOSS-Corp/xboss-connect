@@ -1,5 +1,5 @@
 <!-- Generated from catalog/public-products.json. -->
-# 지방소득세 특별징수 신고 제출
+# 지방소득세 특별징수 신고
 
 저장 네 단계를 마친 신고를 기관에 제출합니다.
 

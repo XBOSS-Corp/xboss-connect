@@ -1,5 +1,5 @@
 <!-- Generated from catalog/public-products.json. -->
-# 검색 실적 조회
+# 서치 콘솔 검색 실적 조회
 
 검색에서 얼마나 노출되고 눌렸는지, 어떤 검색어로 들어왔는지 받아 갑니다.
 

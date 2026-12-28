@@ -1,5 +1,5 @@
 <!-- Generated from catalog/public-products.json. -->
-# 채널 성과 조회
+# 유튜브 채널 성과 조회
 
 채널과 기간, 지표를 정하면 조회수와 시청 시간, 구독자 같은 채널 지표를 행으로 받습니다.
 

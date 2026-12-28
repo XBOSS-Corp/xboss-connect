@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-21",
+  "as_of": "2026-12-28",
   "sources": [
     "https://xboss.biz/llms.txt",
     "https://api.xdata.kr/v1/public/catalog/products",
@@ -400,6 +400,13 @@
       "confirmation_token_field": true
     },
     {
+      "name": "고용보험 산재보험 사업장 가입정보 조회",
+      "url": "https://xboss.biz/service-products/comwel-info-workplace-insurance-enrollment-search",
+      "primary_tool": "comwel__info__workplace_insurance_enrollment__search",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
       "name": "고용보험 산재보험 요율 조회",
       "url": "https://xboss.biz/service-products/comwel-info-workplace-rate-search",
       "primary_tool": "comwel__info__workplace_rate__search",
@@ -596,6 +603,20 @@
       "confirmation_token_field": false
     },
     {
+      "name": "측정 연결 감사",
+      "url": "https://xboss.biz/service-products/google-measurement-audit",
+      "primary_tool": "google_marketing_pack__measurement_audit_v1__generate",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
+      "name": "법인세 분기 거래자료 통합 조회",
+      "url": "https://xboss.biz/service-products/corporate-tax-pack-quarter-v1-generate",
+      "primary_tool": "corporate_tax_pack__quarter_v1__generate",
+      "xlsx_option": false,
+      "confirmation_token_field": false
+    },
+    {
       "name": "부가세 공제판정과 세무사 검토",
       "url": "https://xboss.biz/service-products/vat-deduction-review",
       "primary_tool": "vat__analysis__run",
@@ -669,7 +690,7 @@
       "name": "법인지방소득세 신고내역 조회",
       "url": "https://xboss.biz/service-products/wetax-tax-local-income-corporate-history-list",
       "primary_tool": "wetax__tax__local_income__corporate__history__list",
-      "xlsx_option": false,
+      "xlsx_option": true,
       "confirmation_token_field": false
     },
     {
@@ -741,6 +762,13 @@
       "primary_tool": "gov24__health_insurance_payment_confirmation__history__query",
       "xlsx_option": false,
       "confirmation_token_field": false
+    },
+    {
+      "name": "정부24 사업자등록증명원(법인) 발급",
+      "url": "https://xboss.biz/service-products/gov24-business-registration-certificate-issue",
+      "primary_tool": "gov24__business_registration_certificate__issue",
+      "xlsx_option": false,
+      "confirmation_token_field": true
     },
     {
       "name": "정부24 지방세 납세증명서(법인) 발급",
@@ -1022,7 +1050,7 @@
       "name": "신용카드 매출자료 조회",
       "url": "https://xboss.biz/service-products/%EC%8B%A0%EC%9A%A9%EC%B9%B4%EB%93%9C-%EB%A7%A4%EC%B6%9C%EC%9E%90%EB%A3%8C-%EC%A1%B0%ED%9A%8C",
       "primary_tool": "hometax__tax__credit_card__search_sales_data",
-      "xlsx_option": false,
+      "xlsx_option": true,
       "confirmation_token_field": false
     },
     {
@@ -1092,7 +1120,7 @@
       "name": "전자세금계산서 조회",
       "url": "https://xboss.biz/service-products/%EC%A0%84%EC%9E%90%EC%84%B8%EA%B8%88%EA%B3%84%EC%82%B0%EC%84%9C-%EB%AA%A9%EB%A1%9D",
       "primary_tool": "hometax__etax__invoice__search_list",
-      "xlsx_option": false,
+      "xlsx_option": true,
       "confirmation_token_field": false
     },
     {
@@ -1141,7 +1169,7 @@
       "name": "현금영수증 매출 내역 조회",
       "url": "https://xboss.biz/service-products/%ED%98%84%EA%B8%88%EC%98%81%EC%88%98%EC%A6%9D-%EB%A7%A4%EC%B6%9C%EB%82%B4%EC%97%AD",
       "primary_tool": "hometax__cash_receipt__sales__search_history",
-      "xlsx_option": false,
+      "xlsx_option": true,
       "confirmation_token_field": false
     },
     {

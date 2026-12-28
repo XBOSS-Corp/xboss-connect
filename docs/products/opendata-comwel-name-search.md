@@ -1,5 +1,5 @@
 <!-- Generated from catalog/public-products.json. -->
-# 상호로 사업자 찾기
+# 상호로 사업자번호 조회
 
 상호만 알아도 그 이름의 사업자를 찾아 사업자등록번호와 사업장명, 주소, 성립일을 확인합니다.
 

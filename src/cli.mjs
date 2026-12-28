@@ -65,6 +65,7 @@ async function selectedTool(tools, reference, readCatalog) {
   const catalog = await readCatalog();
   const product = catalog.products.find((item) => item.slug === reference);
   if (!product) throw new Error('현재 도구를 찾지 못했습니다. tools의 정확한 도구명 또는 search에서 찾은 상품 slug를 사용하세요.');
+  if (product.action?.startsWith('mcp_bundle.')) throw new Error('묶음은 단일 실행 도구가 아닙니다. show로 상품 안내를 열고 개별 업무를 선택하세요.');
   const tool = product.mcp.enabled && findListedTool(tools, product.mcp.name);
   if (!tool) throw new Error('이 상품의 MCP 도구가 현재 목록에 없습니다. 상품의 API·MCP 지원 여부와 내 계정 연결을 확인하세요.');
   return tool;
@@ -98,6 +99,7 @@ export async function main(argv = process.argv.slice(2), { env = process.env, st
     }
     const p = findProduct(catalog.products, args[0]);
     if (values.json) stdout(JSON.stringify({ ...p, start_url: productStartUrl(p), info_url: productInfoUrl(p) }, null, 2));
+    else if (p.action?.startsWith('mcp_bundle.')) stdout(p.name + '\n\n' + p.summary + '\n\n묶음 상품입니다. 상세에서 개별 업무를 선택하고 권한과 입력 조건을 확인하세요.\n상품 안내 ' + productInfoUrl(p) + '\n시작하기 ' + productStartUrl(p));
     else stdout(p.name + '\n\n' + p.summary + '\n\n상품 안내: ' + productInfoUrl(p) + '\n시작하기: ' + productStartUrl(p) + '\nAPI: ' + p.provider + ' / ' + p.action + (p.mcp.enabled && p.mcp.name ? '\nMCP: ' + p.mcp.name : '') + (p.mcp.enabled && p.mcp.name ? '\n\n입력 확인: node bin/xboss.mjs schema ' + p.slug + ' --anonymous\n내 계정에서는 node --env-file=.env bin/xboss.mjs schema ' + p.slug + '로 확인하세요.' : '\n\n입력 확인: 공식 상품 안내의 API 개발 문서를 확인하세요.'));
     return;
   }

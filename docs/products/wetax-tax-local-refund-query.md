@@ -1,5 +1,5 @@
 <!-- Generated from catalog/public-products.json. -->
-# 지방세 환급 조회
+# 지방세 환급금 조회
 
 환급 가능 건수를 확인하고, 환급 기간과 유형 및 처리 상태를 지정해 신청 및 지급 이력을 확인합니다.
 

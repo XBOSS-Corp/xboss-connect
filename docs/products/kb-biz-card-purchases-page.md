@@ -1,25 +1,8 @@
-<!-- Generated from catalog/public-products.json. -->
-# KB국민카드 기업카드 매입내역 페이지 조회
+<!-- Prior product path, navigation only. -->
+# 이 업무의 현재 지원 범위를 확인하세요
 
-정해 둔 법인카드 매입 조회 조건에서 몇 번째 페이지를 볼지 지정해 그 페이지의 매입 확정 건만 받습니다.
+이전 상품 주소입니다. 업무가 통합되거나 단계가 바뀌어 기존 도구를 자동 실행하지 않습니다.
 
-**분야:** KB국민카드 기업카드
+[업무별 상품 찾기](../업무별-상품.md) / [전체 상품](../../PRODUCTS.md) / [이전 버전에서 바뀐 점](../migration.md)
 
-[이 상품으로 시작하기](https://xboss.biz/auth/signup?returnTo=https%3A%2F%2Fconsole.xdata.kr%2Fproducts%3Fproduct%3Dkb-biz-card-purchases-page&utm_source=github&utm_medium=repository&utm_campaign=xboss_connect&utm_content=kb-biz-card-purchases-page) ,  [공식 상품 안내](https://xboss.biz/service-products/kb-biz-card-purchases-page?utm_source=github&utm_medium=repository&utm_campaign=xboss_connect&utm_content=kb-biz-card-purchases-page)
-
-XBOSS는 무료로 시작할 수 있습니다. 이 상품의 준비 사항과 이용 조건은 시작 과정에서 확인하세요.
-
-## AI와 코드에서 사용하기
-
-[AI 연결 안내](../ai-connect.md) ,  [코드 시작 안내](../quickstart.md)
-
-MCP 도구명: `kb_biz_card__purchases__page`. 실제 연결 후 도구 목록에서 현재 입력 스키마와 이용 가능 여부를 확인하세요.
-
-REST 실행 식별자: provider `kb_biz_card`, action `kb_biz_card.purchases.page`.
-공식 상품 안내에서 필요한 기관 연결과 입력값을 확인한 뒤 실행하세요.
-
-```sh
-node bin/xboss.mjs show "kb-biz-card-purchases-page"
-```
-
-[같은 분야의 상품 찾기](../../PRODUCTS.md) ,  [연결 문제 해결](../troubleshooting.md)
+특히 4대보험 취득과 상실은 초안 저장과 기관 신고를 구분하고, 대상과 전송 범위를 확인한 후 진행하세요.
