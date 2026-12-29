@@ -1,0 +1,24 @@
+{
+  "name": "xboss-bid-checklist",
+  "displayName": "엑스보스 나라장터 입찰공고 제출 서류 점검",
+  "version": "0.1.0",
+  "description": "나라장터 공고에서 필수 서류와 조건부 서류를 나누고 각 마감 시각과 제출 방법을 정리합니다. 정정공고로 바뀐 항목과 원문을 다시 볼 부분도 짚어 줍니다.",
+  "author": {
+    "name": "XBOSS",
+    "email": "support@xboss.biz"
+  },
+  "homepage": "https://xboss.biz/service-products/public-bid-pack-opportunity-v1-generate",
+  "repository": "https://github.com/XBOSS-Corp/xboss-connect",
+  "supportUrl": "https://xboss.biz/service-inquiry",
+  "privacyPolicyUrl": "https://xboss.biz/legal/privacy-policy",
+  "termsOfServiceUrl": "https://xboss.biz/legal/terms",
+  "license": "MIT",
+  "keywords": [
+    "엑스보스",
+    "나라장터",
+    "입찰공고",
+    "정정공고",
+    "제출 서류",
+    "공공입찰"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "xboss-premium-match",
+  "displayName": "엑스보스 4대보험 고지액과 급여 공제액 대조",
+  "version": "0.1.0",
+  "description": "급여 공제액과 고지서의 근로자 부담액이 같은지 항목별로 비교합니다. 합계가 맞아도 서로 상쇄된 차이를 찾고, 사업장 총액처럼 비교할 수 없는 행은 분리합니다.",
+  "author": {
+    "name": "XBOSS",
+    "email": "support@xboss.biz"
+  },
+  "homepage": "https://xboss.biz/service-products/payroll-pack-insurance-deduction-material-v1-generate",
+  "repository": "https://github.com/XBOSS-Corp/xboss-connect",
+  "supportUrl": "https://xboss.biz/service-inquiry",
+  "privacyPolicyUrl": "https://xboss.biz/legal/privacy-policy",
+  "termsOfServiceUrl": "https://xboss.biz/legal/terms",
+  "license": "MIT",
+  "keywords": [
+    "엑스보스",
+    "4대보험",
+    "보험료 고지내역",
+    "급여 공제",
+    "근로자 부담금",
+    "건강보험"
+  ]
+}

@@ -16,8 +16,14 @@ const ROOT_FILES = new Set([
   'plugin.json', 'mcp.json', 'gemini-extension.json', 'GEMINI.md',
 ]);
 const DIRECTORIES = new Set(['src', 'bin', 'catalog', 'docs', 'examples', 'skills', 'scripts', 'test', '.github', '.claude-plugin', 'platforms']);
-const CLAUDE_PAYROLL_ICON = 'platforms/claude-payroll-guide/.claude-plugin/icon.png';
-const CLAUDE_PAYROLL_ICON_SHA256 = '5c6a19096190e523acb6a03d053ba1361c368cb8d43ebad65f84b2358b9e6f2f';
+const CLAUDE_GUIDES = [
+  ['platforms/claude-payroll-guide', 'xboss-payroll-check'],
+  ['platforms/claude-invoice-guide', 'xboss-match-deposits'],
+  ['platforms/claude-premium-guide', 'xboss-compare-premiums'],
+  ['platforms/claude-bid-guide', 'xboss-organize-bid-documents'],
+];
+const CLAUDE_ICONS = new Set(CLAUDE_GUIDES.map(([dir]) => dir + '/.claude-plugin/icon.png'));
+const CLAUDE_ICON_SHA256 = '5c6a19096190e523acb6a03d053ba1361c368cb8d43ebad65f84b2358b9e6f2f';
 const CLAUDE_FILES = new Set([
   '.claude-plugin/marketplace.json',
   'platforms/claude/.claude-plugin/plugin.json', 'platforms/claude/.mcp.json',
@@ -25,10 +31,11 @@ const CLAUDE_FILES = new Set([
   'platforms/claude/assets/xboss-icon.svg',
   'platforms/claude/skills/xboss-start/SKILL.md',
   'platforms/claude/skills/xboss-workflows/SKILL.md',
-  CLAUDE_PAYROLL_ICON,
-  'platforms/claude-payroll-guide/.claude-plugin/plugin.json',
-  'platforms/claude-payroll-guide/README.md', 'platforms/claude-payroll-guide/LICENSE',
-  'platforms/claude-payroll-guide/skills/xboss-payroll-check/SKILL.md',
+  ...CLAUDE_ICONS,
+  ...CLAUDE_GUIDES.flatMap(([dir, skill]) => [
+    dir + '/.claude-plugin/plugin.json', dir + '/README.md', dir + '/LICENSE',
+    dir + '/skills/' + skill + '/SKILL.md',
+  ]),
 ]);
 const CLAUDE_DIRECTORIES = new Set([...CLAUDE_FILES].flatMap(file => {
   const parts = file.split('/');
@@ -65,9 +72,9 @@ function issue(issues, code, file, line, message) {
   issues.push({ code, file, ...(line ? { line } : {}), message });
 }
 
-function checkClaudePayrollIcon(bytes, issues) {
-  if (createHash('sha256').update(bytes).digest('hex') !== CLAUDE_PAYROLL_ICON_SHA256) {
-    issue(issues, 'UNREVIEWED_CLAUDE_ICON', CLAUDE_PAYROLL_ICON, null, 'A changed Claude listing icon requires separate review.');
+function checkClaudeIcon(file, bytes, issues) {
+  if (createHash('sha256').update(bytes).digest('hex') !== CLAUDE_ICON_SHA256) {
+    issue(issues, 'UNREVIEWED_CLAUDE_ICON', file, null, 'A changed Claude listing icon requires separate review.');
   }
 }
 
@@ -280,8 +287,8 @@ async function scanHistory(root, issues) {
         if (!allowedFile(file)) issue(issues, 'HISTORY_FILE', file, null, 'History contains a file outside the public allowlist.');
         if (visited.has(blob)) continue;
         visited.add(blob);
-        if (file === CLAUDE_PAYROLL_ICON) {
-          checkClaudePayrollIcon(await git(['cat-file', 'blob', blob], 'buffer'), issues);
+        if (CLAUDE_ICONS.has(file)) {
+          checkClaudeIcon(file, await git(['cat-file', 'blob', blob], 'buffer'), issues);
           continue;
         }
         const content = await git(['cat-file', 'blob', blob]);
@@ -327,8 +334,8 @@ export async function verifyPublicTree(directory = PROJECT_ROOT, options = {}) {
         if (stat.size > MAX_FILE_BYTES) { issue(issues, 'FILE_SIZE', relative, null, 'A file exceeds the reviewable size limit.'); return; }
         const bytes = await readFile(absolute);
         if (bytes.length === 0) { issue(issues, 'EMPTY_FILE', relative, null, 'Empty files must not enter the public release.'); return; }
-        if (relative === CLAUDE_PAYROLL_ICON) {
-          checkClaudePayrollIcon(bytes, issues);
+        if (CLAUDE_ICONS.has(relative)) {
+          checkClaudeIcon(relative, bytes, issues);
           return;
         }
         if (bytes.includes(0)) { issue(issues, 'BINARY_FILE', relative, null, 'Unexpected binary content requires separate review.'); return; }

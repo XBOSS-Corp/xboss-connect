@@ -92,18 +92,20 @@ test('Claude bundle allows only its reviewed files and keeps credential scanning
   assert.ok(result.issues.some(item => item.code === 'UNAPPROVED_DIRECTORY' && item.file === 'platforms/unreviewed'));
 });
 
-test('Claude payroll guide allows only its reviewed icon bytes at the expected path', async t => {
-  const iconPath = 'platforms/claude-payroll-guide/.claude-plugin/icon.png';
-  const icon = await readFile(new URL('../' + iconPath, import.meta.url));
-  const { root } = await fixture(t, { [iconPath]: icon });
-  assert.equal((await verifyPublicTree(root)).ok, true);
-
-  await writeFile(path.join(root, iconPath), Buffer.concat([icon, Buffer.from('extra')]));
-  await writeFile(path.join(root, 'platforms/claude-payroll-guide/.mcp.json'), '{}');
-  const result = await verifyPublicTree(root);
-  assert.ok(result.issues.some(item => item.file === iconPath && item.code === 'UNREVIEWED_CLAUDE_ICON'));
-  assert.ok(result.issues.some(item => item.file === 'platforms/claude-payroll-guide/.mcp.json' && item.code === 'UNAPPROVED_FILE'));
-});
+for (const guide of ['payroll', 'invoice', 'premium', 'bid']) {
+  const dir = 'platforms/claude-' + guide + '-guide';
+  test(dir + ' permits the reviewed icon and rejects other icons and MCP files', async t => {
+    const iconPath = dir + '/.claude-plugin/icon.png';
+    const icon = await readFile(new URL('../' + iconPath, import.meta.url));
+    const { root } = await fixture(t, { [iconPath]: icon });
+    assert.equal((await verifyPublicTree(root)).ok, true);
+    await writeFile(path.join(root, iconPath), Buffer.concat([icon, Buffer.from('extra')]));
+    await writeFile(path.join(root, dir, '.mcp.json'), '{}');
+    const result = await verifyPublicTree(root);
+    assert.ok(result.issues.some(item => item.file === iconPath && item.code === 'UNREVIEWED_CLAUDE_ICON'));
+    assert.ok(result.issues.some(item => item.file === dir + '/.mcp.json' && item.code === 'UNAPPROVED_FILE'));
+  });
+}
 
 test('secret findings identify only the location and type, never the credential value', async t => {
   const credential = 'gh' + 'p_' + 'z'.repeat(32);
