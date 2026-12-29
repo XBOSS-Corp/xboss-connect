@@ -1,8 +1,8 @@
 {
   "name": "xboss-payroll-guide",
-  "displayName": "급여대장 마감 대사와 급여명세서 준비",
-  "version": "0.1.1",
-  "description": "급여대장과 마감표의 인원, 공제액, 실지급액을 대조합니다. 합계에 가려진 직원별 차이와 중복을 찾고 급여명세서 준비 항목을 한국어로 정리합니다.",
+  "displayName": "엑스보스 급여대장 마감 대사와 급여명세서 준비",
+  "version": "0.1.2",
+  "description": "급여대장 합계가 맞아도 직원별 실지급액이 틀릴 수 있습니다. 가상 직원 두 명으로 차이를 찾아보고 급여명세서 작성 전 누락과 중복을 확인하세요.",
   "author": {
     "name": "XBOSS",
     "email": "support@xboss.biz"
@@ -14,6 +14,7 @@
   "termsOfServiceUrl": "https://xboss.biz/legal/terms",
   "license": "MIT",
   "keywords": [
+    "엑스보스",
     "급여대장",
     "급여명세서",
     "급여마감",
